@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #000000;
+  --color-coal: #141210;
+  --color-coal-light: #1f1c19;
+  --color-line: #2a2622;
+  --color-mute: #a39e98;
+  --color-fire: #ff7a00;
+  --color-sale: #e3171e;
+
+  --font-display: var(--font-barlow-condensed);
+  --font-sans: var(--font-familjen);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: #ffffff;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--color-fire);
+  color: #000;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-fire);
+  outline-offset: 3px;
+}
+
+/* Títulos tipo cartel de oferta. En la capa "components" para que las utilidades de Tailwind lo puedan ajustar. */
+@layer components {
+  .display {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.86;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Fuego: la llama cambia de forma en bucle */
+@keyframes flame-outer {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  33% { transform: scale(0.96, 1.08) skewX(-3deg); }
+  66% { transform: scale(1.04, 0.95) skewX(3deg); }
+}
+
+@keyframes flame-inner {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(0.9, 1.12); }
+}
+
+@keyframes flame-glow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.55; }
+}
+
+.flame-outer {
+  transform-origin: 50% 100%;
+  animation: flame-outer 1.6s ease-in-out infinite;
+}
+
+.flame-inner {
+  transform-origin: 50% 100%;
+  animation: flame-inner 1.6s ease-in-out infinite;
+  animation-delay: -0.3s;
+}
+
+.flame-glow {
+  animation: flame-glow 2.4s ease-in-out infinite;
+}
+
+/* Cinta de ofertas en bucle infinito */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  animation: ticker 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .flame-outer,
+  .flame-inner,
+  .flame-glow,
+  .ticker-track {
+    animation: none;
+  }
 }

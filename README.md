@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Promociones Perronas
 
-## Getting Started
+Página de recomendaciones de Mercado Libre. Next.js 16 + TypeScript + Tailwind v4 + Motion.
 
-First, run the development server:
+## Comandos
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev                      # servidor local en http://localhost:3000
+npm run build                    # build de producción
+node scripts/import-catalog.mjs  # regenera data/catalog.json desde los CSV
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estructura
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+data/                 catálogo (CSV del análisis de TikTok y catalog.json generado)
+scripts/              utilidades (importar catálogo)
+src/
+  app/                rutas: inicio y /categoria/[slug]
+  content/es.ts       todos los textos visibles en español
+  features/           una carpeta por sección de la página
+    catalog/          tipos de dominio (Product, Category)
+    hero/ ticker/ categories/ products/ how-to-buy/ whatsapp/
+    site-header/ site-footer/
+  services/catalog/   acceso a datos; los componentes solo usan index.ts
+  shared/             UI y utilidades reutilizables (Flame, ArrowIcon, ButtonLink, formatPrice)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Fuente de datos
 
-## Learn More
+`services/catalog/catalogRepository.ts` define el contrato. Hoy lo cumple
+`localCatalogRepository` (lee `data/catalog.json`). El siguiente paso es
+`notionCatalogRepository`, que cumple el mismo contrato leyendo Notion.
 
-To learn more about Next.js, take a look at the following resources:
+## Animaciones
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Fuego: CSS puro (`globals.css`), se detiene con "reducir movimiento".
+- Cinta de ofertas: bucle CSS infinito.
+- Etiqueta de precio de la portada: Motion, se balancea una vez al cargar.
+- Tarjetas de producto y categorías: transiciones de hover en CSS.
