@@ -1,9 +1,9 @@
 import type { Category, CategorySlug, Product } from "@/features/catalog/types";
 
 /**
- * Contrato de la fuente de datos del catálogo.
- * Hoy lo cumple un archivo JSON local; después lo cumplirá Notion
- * sin que los componentes tengan que cambiar.
+ * Catalog data-access port.
+ * Implemented by notionCatalogRepository in production and localCatalogRepository as a local fallback,
+ * keeping UI components decoupled from the underlying data source.
  */
 export interface CatalogRepository {
   listCategories(): Promise<Category[]>;

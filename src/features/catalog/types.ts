@@ -1,16 +1,31 @@
 export type CategorySlug =
-  | "audifonos"
-  | "escuela"
-  | "relojes"
+  | "celulares"
+  | "cocina"
+  | "moda"
+  | "salud"
+  | "auto"
+  | "bebes"
+  | "tecnologia"
   | "gamer"
+  | "escuela"
   | "hogar"
   | "belleza"
   | "mascotas"
-  | "regalos";
+  | "deportes"
+  | "juguetes";
 
+export interface Subcategory {
+  slug: string;
+  name: string;
+}
+
+/** Categoría general con sus subcategorías. */
 export interface Category {
   slug: CategorySlug;
   name: string;
+  /** Foto de fondo (Unsplash). */
+  image: string;
+  subcategories: Subcategory[];
 }
 
 export interface Product {
@@ -18,6 +33,7 @@ export interface Product {
   id: string;
   name: string;
   categorySlug: CategorySlug;
+  subcategorySlug: string;
   price: number | null;
   previousPrice: number | null;
   discountPercent: number | null;

@@ -1,44 +1,275 @@
 {
-  "updatedAt": "2026-12-05T23:11:33.425Z",
+  "updatedAt": "2026-12-06T06:12:26.088Z",
   "categories": [
     {
-      "slug": "audifonos",
-      "name": "Audífonos"
-    },
-    {
-      "slug": "escuela",
-      "name": "Escuela"
-    },
-    {
-      "slug": "relojes",
-      "name": "Relojes"
+      "slug": "tecnologia",
+      "name": "Tecnología",
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e",
+      "subcategories": [
+        {
+          "slug": "audifonos",
+          "name": "Audífonos"
+        },
+        {
+          "slug": "smartwatches",
+          "name": "Smartwatches"
+        },
+        {
+          "slug": "laptops",
+          "name": "Laptops"
+        },
+        {
+          "slug": "accesorios-tech",
+          "name": "Accesorios"
+        }
+      ]
     },
     {
       "slug": "gamer",
-      "name": "Gamer"
+      "name": "Gamer",
+      "image": "https://images.unsplash.com/photo-1616588589676-62b3bd4ff6d2",
+      "subcategories": [
+        {
+          "slug": "perifericos",
+          "name": "Periféricos"
+        },
+        {
+          "slug": "consolas",
+          "name": "Consolas"
+        },
+        {
+          "slug": "anime",
+          "name": "Anime y coleccionables"
+        }
+      ]
+    },
+    {
+      "slug": "escuela",
+      "name": "Escuela y oficina",
+      "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b",
+      "subcategories": [
+        {
+          "slug": "mochilas",
+          "name": "Mochilas"
+        },
+        {
+          "slug": "papeleria",
+          "name": "Papelería"
+        },
+        {
+          "slug": "escritorio",
+          "name": "Escritorio"
+        }
+      ]
     },
     {
       "slug": "hogar",
-      "name": "Hogar"
+      "name": "Hogar",
+      "image": "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92",
+      "subcategories": [
+        {
+          "slug": "decoracion",
+          "name": "Decoración"
+        },
+        {
+          "slug": "iluminacion",
+          "name": "Iluminación"
+        },
+        {
+          "slug": "navidad",
+          "name": "Navidad"
+        }
+      ]
     },
     {
       "slug": "belleza",
-      "name": "Belleza"
+      "name": "Belleza",
+      "image": "https://images.unsplash.com/photo-1580870069867-74c57ee1bb07",
+      "subcategories": [
+        {
+          "slug": "skincare",
+          "name": "Cuidado de la piel"
+        },
+        {
+          "slug": "maquillaje",
+          "name": "Maquillaje"
+        },
+        {
+          "slug": "perfumes",
+          "name": "Perfumes"
+        },
+        {
+          "slug": "cuidado-personal",
+          "name": "Cuidado personal"
+        }
+      ]
     },
     {
       "slug": "mascotas",
-      "name": "Mascotas"
+      "name": "Mascotas",
+      "image": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba",
+      "subcategories": [
+        {
+          "slug": "comederos",
+          "name": "Comederos y bebederos"
+        },
+        {
+          "slug": "camas",
+          "name": "Camas"
+        },
+        {
+          "slug": "juguetes-mascota",
+          "name": "Juguetes"
+        },
+        {
+          "slug": "aseo-mascota",
+          "name": "Aseo"
+        }
+      ]
     },
     {
-      "slug": "regalos",
-      "name": "Regalos"
+      "slug": "deportes",
+      "name": "Deportes",
+      "image": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48",
+      "subcategories": [
+        {
+          "slug": "gym",
+          "name": "Gym"
+        },
+        {
+          "slug": "aire-libre",
+          "name": "Bicis, patines y balones"
+        }
+      ]
+    },
+    {
+      "slug": "juguetes",
+      "name": "Juguetes",
+      "image": "https://images.unsplash.com/photo-1599623560574-39d485900c95",
+      "subcategories": [
+        {
+          "slug": "munecas",
+          "name": "Muñecas"
+        },
+        {
+          "slug": "vehiculos",
+          "name": "Carritos"
+        },
+        {
+          "slug": "figuras",
+          "name": "Figuras y peluches"
+        }
+      ]
+    },
+    {
+      "slug": "celulares",
+      "name": "Celulares",
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9",
+      "subcategories": [
+        {
+          "slug": "fundas",
+          "name": "Fundas y micas"
+        },
+        {
+          "slug": "cargadores",
+          "name": "Cargadores y cables"
+        },
+        {
+          "slug": "soportes",
+          "name": "Soportes y tripiés"
+        }
+      ]
+    },
+    {
+      "slug": "cocina",
+      "name": "Cocina",
+      "image": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136",
+      "subcategories": [
+        {
+          "slug": "electrodomesticos",
+          "name": "Electrodomésticos"
+        },
+        {
+          "slug": "utensilios",
+          "name": "Utensilios"
+        },
+        {
+          "slug": "termos",
+          "name": "Termos y loncheras"
+        }
+      ]
+    },
+    {
+      "slug": "moda",
+      "name": "Moda",
+      "image": "https://images.unsplash.com/photo-1445205170230-053b83016050",
+      "subcategories": [
+        {
+          "slug": "tenis",
+          "name": "Tenis"
+        },
+        {
+          "slug": "ropa",
+          "name": "Ropa"
+        },
+        {
+          "slug": "accesorios-moda",
+          "name": "Gorras, bolsas y relojes"
+        }
+      ]
+    },
+    {
+      "slug": "salud",
+      "name": "Salud y suplementos",
+      "image": "https://images.unsplash.com/photo-1593095948071-474c5cc2989d",
+      "subcategories": [
+        {
+          "slug": "suplementos",
+          "name": "Suplementos"
+        },
+        {
+          "slug": "basculas",
+          "name": "Básculas y medidores"
+        }
+      ]
+    },
+    {
+      "slug": "auto",
+      "name": "Auto y moto",
+      "image": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7",
+      "subcategories": [
+        {
+          "slug": "accesorios-auto",
+          "name": "Accesorios"
+        },
+        {
+          "slug": "limpieza-auto",
+          "name": "Limpieza"
+        }
+      ]
+    },
+    {
+      "slug": "bebes",
+      "name": "Bebés",
+      "image": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4",
+      "subcategories": [
+        {
+          "slug": "alimentacion-bebe",
+          "name": "Alimentación"
+        },
+        {
+          "slug": "paseo",
+          "name": "Paseo"
+        }
+      ]
     }
   ],
   "products": [
     {
       "id": "ZSSXZM-YS9D",
       "name": "Realme Buds T200",
-      "categorySlug": "audifonos",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "audifonos",
       "price": 379,
       "previousPrice": null,
       "discountPercent": null,
@@ -52,7 +283,8 @@
     {
       "id": "ZSSXZM-V5WS",
       "name": "Soundcore V20i (oído abierto)",
-      "categorySlug": "audifonos",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "audifonos",
       "price": 499,
       "previousPrice": null,
       "discountPercent": null,
@@ -66,7 +298,8 @@
     {
       "id": "ZSSXZM-RCDB",
       "name": "Haylou Airfree (clip 360°)",
-      "categorySlug": "audifonos",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "audifonos",
       "price": 258,
       "previousPrice": null,
       "discountPercent": null,
@@ -80,7 +313,8 @@
     {
       "id": "ZSSXZM-4ME6",
       "name": "Baseus Bp1 Ultra (ANC 55dB)",
-      "categorySlug": "audifonos",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "audifonos",
       "price": 699,
       "previousPrice": null,
       "discountPercent": null,
@@ -94,7 +328,8 @@
     {
       "id": "ZSSXZM-9PYJ",
       "name": "Qcy H3 ANC (diadema gamer)",
-      "categorySlug": "audifonos",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "audifonos",
       "price": 716,
       "previousPrice": null,
       "discountPercent": null,
@@ -108,7 +343,8 @@
     {
       "id": "ZSSXZM-R4P5",
       "name": "Realme Air 8 Buds (ANC 55dB, 58h)",
-      "categorySlug": "audifonos",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "audifonos",
       "price": 1027,
       "previousPrice": null,
       "discountPercent": null,
@@ -122,7 +358,8 @@
     {
       "id": "ZSSXZM-F7A0",
       "name": "Samsung Galaxy Buds FE",
-      "categorySlug": "audifonos",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "audifonos",
       "price": 1499,
       "previousPrice": null,
       "discountPercent": null,
@@ -137,6 +374,7 @@
       "id": "ZSSXZM-L1E4",
       "name": "Mochila Jansport Cross Town Plus (26L)",
       "categorySlug": "escuela",
+      "subcategorySlug": "mochilas",
       "price": 1289,
       "previousPrice": 1591,
       "discountPercent": 19,
@@ -151,6 +389,7 @@
       "id": "ZSSXZM-WD1P",
       "name": "Mochila para Laptop Impermeable (15.6\")",
       "categorySlug": "escuela",
+      "subcategorySlug": "mochilas",
       "price": 569,
       "previousPrice": 599,
       "discountPercent": 5,
@@ -165,6 +404,7 @@
       "id": "ZSSXZM-SUSE",
       "name": "Cuadernos Cosidos Ferrini (Pack de 8, 100 hojas)",
       "categorySlug": "escuela",
+      "subcategorySlug": "papeleria",
       "price": 298,
       "previousPrice": 489,
       "discountPercent": 39,
@@ -179,6 +419,7 @@
       "id": "ZSSXZM-MZCN",
       "name": "Cuaderno Libreta Ejecutiva A5 con Pluma",
       "categorySlug": "escuela",
+      "subcategorySlug": "papeleria",
       "price": 94.72,
       "previousPrice": 148,
       "discountPercent": 36,
@@ -193,6 +434,7 @@
       "id": "ZSSXZM-M47P",
       "name": "Plumones Doble Punta IFORU (100 colores)",
       "categorySlug": "escuela",
+      "subcategorySlug": "papeleria",
       "price": 185.38,
       "previousPrice": 273,
       "discountPercent": 32,
@@ -206,7 +448,8 @@
     {
       "id": "ZSSXZM-YWW2",
       "name": "Sony WH-1000XM4",
-      "categorySlug": "audifonos",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "audifonos",
       "price": 7746,
       "previousPrice": null,
       "discountPercent": null,
@@ -220,7 +463,8 @@
     {
       "id": "ZSSXZM-SZYB",
       "name": "Sennheiser Momentum 4",
-      "categorySlug": "audifonos",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "audifonos",
       "price": 6013,
       "previousPrice": 9698,
       "discountPercent": 38,
@@ -234,7 +478,8 @@
     {
       "id": "ZSSXZM-4F3C",
       "name": "Soundcore Liberty 4 NC",
-      "categorySlug": "audifonos",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "audifonos",
       "price": 1099,
       "previousPrice": 1895,
       "discountPercent": 42,
@@ -248,7 +493,8 @@
     {
       "id": "ZSSXZM-GFF5",
       "name": "OnePlus Nord Buds 4 Pro",
-      "categorySlug": "audifonos",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "audifonos",
       "price": 775,
       "previousPrice": 1550,
       "discountPercent": 50,
@@ -262,7 +508,8 @@
     {
       "id": "ZSSXZM-Y5UG",
       "name": "KZ ZS10 Pro X",
-      "categorySlug": "audifonos",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "audifonos",
       "price": 602,
       "previousPrice": null,
       "discountPercent": null,
@@ -277,6 +524,7 @@
       "id": "ZSSXZM-EMQB",
       "name": "Owala Freesip Termo (946ml)",
       "categorySlug": "escuela",
+      "subcategorySlug": "escritorio",
       "price": 344,
       "previousPrice": null,
       "discountPercent": null,
@@ -291,6 +539,7 @@
       "id": "ZSSXZM-8EDW",
       "name": "JisuLife Ventilador Portátil de Cuello",
       "categorySlug": "escuela",
+      "subcategorySlug": "escritorio",
       "price": 519,
       "previousPrice": 895,
       "discountPercent": 42,
@@ -305,6 +554,7 @@
       "id": "ZSSXZM-0QHR",
       "name": "Carpeta Ejecutiva A4 de Cuero",
       "categorySlug": "escuela",
+      "subcategorySlug": "papeleria",
       "price": 269,
       "previousPrice": 296,
       "discountPercent": 9,
@@ -319,6 +569,7 @@
       "id": "ZSSXZM-8V85",
       "name": "Bolígrafos Tácticos Multiherramienta 10 en 1",
       "categorySlug": "escuela",
+      "subcategorySlug": "papeleria",
       "price": 271.75,
       "previousPrice": 286,
       "discountPercent": 5,
@@ -332,7 +583,8 @@
     {
       "id": "ZSSXZM-6LZM",
       "name": "Power Bank Ugreen 10000mAh MagSafe",
-      "categorySlug": "escuela",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "accesorios-tech",
       "price": 959,
       "previousPrice": null,
       "discountPercent": null,
@@ -346,7 +598,8 @@
     {
       "id": "ZSSXZM-3Y59",
       "name": "Xiaomi Redmi Watch 6",
-      "categorySlug": "relojes",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "smartwatches",
       "price": 1638,
       "previousPrice": 2874,
       "discountPercent": 43,
@@ -360,7 +613,8 @@
     {
       "id": "ZSSXZM-GQVP",
       "name": "Amazfit Bip 6",
-      "categorySlug": "relojes",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "smartwatches",
       "price": 1699,
       "previousPrice": 3540,
       "discountPercent": 52,
@@ -374,7 +628,8 @@
     {
       "id": "ZSSXZM-M6WD",
       "name": "Huawei Watch Fit 4",
-      "categorySlug": "relojes",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "smartwatches",
       "price": 2179,
       "previousPrice": 3459,
       "discountPercent": 37,
@@ -388,7 +643,8 @@
     {
       "id": "ZSSXZM-AMN8",
       "name": "CMF by Nothing Watch 3 Pro",
-      "categorySlug": "relojes",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "smartwatches",
       "price": 1475,
       "previousPrice": 4214,
       "discountPercent": 65,
@@ -402,7 +658,8 @@
     {
       "id": "ZSSXZM-3K40",
       "name": "Power Bank Robot Ugreen 10000mAh 30W",
-      "categorySlug": "escuela",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "accesorios-tech",
       "price": 903.86,
       "previousPrice": 1412,
       "discountPercent": 36,
@@ -417,6 +674,7 @@
       "id": "ZSSXZM-HPPD",
       "name": "Lámpara de Escritorio LED Doble Brazo",
       "categorySlug": "escuela",
+      "subcategorySlug": "escritorio",
       "price": 275,
       "previousPrice": 377,
       "discountPercent": 27,
@@ -430,7 +688,8 @@
     {
       "id": "ZSSXZM-FCFH",
       "name": "Organizador Portátil de Cables",
-      "categorySlug": "escuela",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "accesorios-tech",
       "price": 255,
       "previousPrice": 386,
       "discountPercent": 34,
@@ -444,7 +703,8 @@
     {
       "id": "ZSSXZM-5A5E",
       "name": "Soporte Extensible para Monitor",
-      "categorySlug": "escuela",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "accesorios-tech",
       "price": 419,
       "previousPrice": 722,
       "discountPercent": 42,
@@ -459,6 +719,7 @@
       "id": "ZSSXZM-5P6F",
       "name": "Mochila Avatar Appa",
       "categorySlug": "escuela",
+      "subcategorySlug": "mochilas",
       "price": 1099,
       "previousPrice": null,
       "discountPercent": null,
@@ -473,6 +734,7 @@
       "id": "ZSSXZM-9E8L",
       "name": "Mochila Halo Master Chief 117",
       "categorySlug": "escuela",
+      "subcategorySlug": "mochilas",
       "price": 1033,
       "previousPrice": 1291,
       "discountPercent": 20,
@@ -487,6 +749,7 @@
       "id": "ZSSXZM-1980",
       "name": "Mochila Spider-Man Gamer Verse",
       "categorySlug": "escuela",
+      "subcategorySlug": "mochilas",
       "price": 761,
       "previousPrice": 940,
       "discountPercent": 19,
@@ -501,6 +764,7 @@
       "id": "ZSSXZM-9K6B",
       "name": "Mochila Dragon Ball Z Majin Buu",
       "categorySlug": "escuela",
+      "subcategorySlug": "mochilas",
       "price": 717.12,
       "previousPrice": 885,
       "discountPercent": 19,
@@ -515,6 +779,7 @@
       "id": "ZSSXZM-JLV0",
       "name": "Mochila Naruto Kakashi",
       "categorySlug": "escuela",
+      "subcategorySlug": "mochilas",
       "price": 809.1,
       "previousPrice": 899,
       "discountPercent": 10,
@@ -529,6 +794,7 @@
       "id": "ZSSXZM-QJT3",
       "name": "Manga Jujutsu Kaisen Vol. 26 (Panini)",
       "categorySlug": "gamer",
+      "subcategorySlug": "anime",
       "price": 231,
       "previousPrice": null,
       "discountPercent": null,
@@ -543,6 +809,7 @@
       "id": "ZSSXZM-S7TL",
       "name": "Manga Jujutsu Kaisen Vol. 04",
       "categorySlug": "gamer",
+      "subcategorySlug": "anime",
       "price": 210,
       "previousPrice": null,
       "discountPercent": null,
@@ -557,6 +824,7 @@
       "id": "ZSSXZM-0BKY",
       "name": "Figura Coroplast Gojo Tamaño Real",
       "categorySlug": "gamer",
+      "subcategorySlug": "anime",
       "price": 643.5,
       "previousPrice": null,
       "discountPercent": null,
@@ -571,6 +839,7 @@
       "id": "ZSSXZM-LSKM",
       "name": "Figura Gojo Satoru Colección",
       "categorySlug": "gamer",
+      "subcategorySlug": "anime",
       "price": 182.01,
       "previousPrice": null,
       "discountPercent": null,
@@ -585,6 +854,7 @@
       "id": "ZSSXZM-V22D",
       "name": "Cojín Gojo B/N",
       "categorySlug": "gamer",
+      "subcategorySlug": "anime",
       "price": 297,
       "previousPrice": null,
       "discountPercent": null,
@@ -598,7 +868,8 @@
     {
       "id": "ZSSXZM-H5D7",
       "name": "Huawei Watch Fit 3",
-      "categorySlug": "relojes",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "smartwatches",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -612,7 +883,8 @@
     {
       "id": "ZSSXZM-REK6",
       "name": "Realme Watch 5",
-      "categorySlug": "relojes",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "smartwatches",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -626,7 +898,8 @@
     {
       "id": "ZSSXZM-GP3V",
       "name": "Xiaomi Poco Watch",
-      "categorySlug": "relojes",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "smartwatches",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -640,7 +913,8 @@
     {
       "id": "ZSSXZM-K2K9",
       "name": "Huawei Watch GT 6 Pro Titanio",
-      "categorySlug": "relojes",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "smartwatches",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -654,7 +928,8 @@
     {
       "id": "ZSSXZM-73M9",
       "name": "Samsung Galaxy Watch Ultra",
-      "categorySlug": "relojes",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "smartwatches",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -669,6 +944,7 @@
       "id": "ZSSXZM-JAQW",
       "name": "Espejo Full Body LED Touch (115x35cm)",
       "categorySlug": "hogar",
+      "subcategorySlug": "decoracion",
       "price": 815,
       "previousPrice": 1199,
       "discountPercent": 32,
@@ -683,6 +959,7 @@
       "id": "ZSSXZM-29VR",
       "name": "Paneles Acústicos Hexagonales (18 pack)",
       "categorySlug": "hogar",
+      "subcategorySlug": "decoracion",
       "price": 499,
       "previousPrice": 768,
       "discountPercent": 35,
@@ -697,6 +974,7 @@
       "id": "ZSSXZM-U8ES",
       "name": "Cortinas Blackout Térmicas 2 Paneles",
       "categorySlug": "hogar",
+      "subcategorySlug": "decoracion",
       "price": 203.36,
       "previousPrice": 339,
       "discountPercent": 40,
@@ -711,6 +989,7 @@
       "id": "ZSSXZM-26CF",
       "name": "Tira de Neón LED Bluetooth 6m",
       "categorySlug": "hogar",
+      "subcategorySlug": "iluminacion",
       "price": 197.73,
       "previousPrice": 404,
       "discountPercent": 51,
@@ -725,6 +1004,7 @@
       "id": "ZSSXZM-Q74Q",
       "name": "Alfombra Peluda Súper Suave (230x160)",
       "categorySlug": "hogar",
+      "subcategorySlug": "decoracion",
       "price": 297.36,
       "previousPrice": 929,
       "discountPercent": 68,
@@ -739,6 +1019,7 @@
       "id": "ZSSXZM-HXNB",
       "name": "Silla Gamer Ergonómica BuenHogar",
       "categorySlug": "gamer",
+      "subcategorySlug": "perifericos",
       "price": 1899,
       "previousPrice": 2566,
       "discountPercent": 26,
@@ -753,6 +1034,7 @@
       "id": "ZSSXZM-783P",
       "name": "Letrero Neón Xbox",
       "categorySlug": "gamer",
+      "subcategorySlug": "anime",
       "price": 731.5,
       "previousPrice": 770,
       "discountPercent": 5,
@@ -767,6 +1049,7 @@
       "id": "ZSSXZM-G8UP",
       "name": "Letrero Neón PlayStation",
       "categorySlug": "gamer",
+      "subcategorySlug": "anime",
       "price": 700.7,
       "previousPrice": 770,
       "discountPercent": 9,
@@ -781,6 +1064,7 @@
       "id": "ZSSXZM-3G35",
       "name": "Audífonos KZ EDX Pro Verde Cristal",
       "categorySlug": "gamer",
+      "subcategorySlug": "perifericos",
       "price": 187.6,
       "previousPrice": 206,
       "discountPercent": 9,
@@ -795,6 +1079,7 @@
       "id": "ZSSXZM-CFKC",
       "name": "Control Flydigi Vader 4 Pro",
       "categorySlug": "gamer",
+      "subcategorySlug": "perifericos",
       "price": 2649.55,
       "previousPrice": 2789,
       "discountPercent": 5,
@@ -809,6 +1094,7 @@
       "id": "ZSSXZM-7LAZ",
       "name": "Control GameSir G7 Pro",
       "categorySlug": "gamer",
+      "subcategorySlug": "perifericos",
       "price": 1499.06,
       "previousPrice": 1999,
       "discountPercent": 25,
@@ -823,6 +1109,7 @@
       "id": "ZSSXZM-SS6L",
       "name": "Soporte Cubone Pokémon para Control",
       "categorySlug": "gamer",
+      "subcategorySlug": "anime",
       "price": 125.55,
       "previousPrice": 279,
       "discountPercent": 55,
@@ -837,6 +1124,7 @@
       "id": "ZSSXZM-B6SB",
       "name": "Baterías Recargables HYGE para Xbox",
       "categorySlug": "gamer",
+      "subcategorySlug": "perifericos",
       "price": 269,
       "previousPrice": 396,
       "discountPercent": 32,
@@ -851,6 +1139,7 @@
       "id": "ZSSXZM-MXUY",
       "name": "Monitor Xiaomi G27i 27\" 200Hz",
       "categorySlug": "gamer",
+      "subcategorySlug": "perifericos",
       "price": 2899,
       "previousPrice": null,
       "discountPercent": null,
@@ -865,6 +1154,7 @@
       "id": "ZSSXZM-RBPC",
       "name": "Lámpara Calavera Luz Nocturna Gótica",
       "categorySlug": "hogar",
+      "subcategorySlug": "iluminacion",
       "price": 378.46,
       "previousPrice": null,
       "discountPercent": null,
@@ -879,6 +1169,7 @@
       "id": "ZSSXZM-AL94",
       "name": "Lámpara Cuervo en Cráneo Vintage",
       "categorySlug": "hogar",
+      "subcategorySlug": "iluminacion",
       "price": 246.23,
       "previousPrice": 290,
       "discountPercent": 15,
@@ -893,6 +1184,7 @@
       "id": "ZSSXZM-F3JK",
       "name": "Lámpara Cráneo de Fuego Gótica",
       "categorySlug": "hogar",
+      "subcategorySlug": "iluminacion",
       "price": 201.75,
       "previousPrice": 252,
       "discountPercent": 20,
@@ -907,6 +1199,7 @@
       "id": "ZSSXZM-1RTW",
       "name": "Estatua Gárgola Gótica",
       "categorySlug": "hogar",
+      "subcategorySlug": "decoracion",
       "price": 399.59,
       "previousPrice": null,
       "discountPercent": null,
@@ -921,6 +1214,7 @@
       "id": "ZSSXZM-F7U0",
       "name": "Logitech G502 X",
       "categorySlug": "gamer",
+      "subcategorySlug": "perifericos",
       "price": 1122,
       "previousPrice": 1968,
       "discountPercent": 43,
@@ -935,6 +1229,7 @@
       "id": "ZSSXZM-DNZU",
       "name": "Redragon M612 Predator RGB",
       "categorySlug": "gamer",
+      "subcategorySlug": "perifericos",
       "price": 1079,
       "previousPrice": null,
       "discountPercent": null,
@@ -949,6 +1244,7 @@
       "id": "ZSSXZM-MZ4E",
       "name": "Razer Viper V3 Pro",
       "categorySlug": "gamer",
+      "subcategorySlug": "perifericos",
       "price": 3280,
       "previousPrice": null,
       "discountPercent": null,
@@ -963,6 +1259,7 @@
       "id": "ZSSXZM-EDL8",
       "name": "Logitech G Pro X Superlight 2",
       "categorySlug": "gamer",
+      "subcategorySlug": "perifericos",
       "price": 5415,
       "previousPrice": null,
       "discountPercent": null,
@@ -977,6 +1274,7 @@
       "id": "ZSSXZM-4PGT",
       "name": "Attack Shark X11",
       "categorySlug": "gamer",
+      "subcategorySlug": "perifericos",
       "price": 668,
       "previousPrice": 1077,
       "discountPercent": 38,
@@ -991,6 +1289,7 @@
       "id": "ZSSXZM-3YNT",
       "name": "Eucerin HydroFluid FPS50+ Tono Medio",
       "categorySlug": "belleza",
+      "subcategorySlug": "skincare",
       "price": 479,
       "previousPrice": 647,
       "discountPercent": 26,
@@ -1005,6 +1304,7 @@
       "id": "ZSSXZM-6KVK",
       "name": "Nivea Control Brillo FPS50+",
       "categorySlug": "belleza",
+      "subcategorySlug": "skincare",
       "price": 249,
       "previousPrice": null,
       "discountPercent": null,
@@ -1019,6 +1319,7 @@
       "id": "ZSSXZM-D3VC",
       "name": "Neutrogena Sun Fresh FPS50+",
       "categorySlug": "belleza",
+      "subcategorySlug": "skincare",
       "price": 176,
       "previousPrice": 314,
       "discountPercent": 44,
@@ -1033,6 +1334,7 @@
       "id": "ZSSXZM-KGA3",
       "name": "Raspador Lingual Acero (4 pzas)",
       "categorySlug": "belleza",
+      "subcategorySlug": "cuidado-personal",
       "price": 119.99,
       "previousPrice": 169,
       "discountPercent": 29,
@@ -1047,6 +1349,7 @@
       "id": "ZSSXZM-ZEJX",
       "name": "Gua Sha y Rodillo de Jade",
       "categorySlug": "belleza",
+      "subcategorySlug": "skincare",
       "price": 56.05,
       "previousPrice": 59,
       "discountPercent": 5,
@@ -1061,6 +1364,7 @@
       "id": "ZSSXZM-J3KV",
       "name": "Cinta Anti Ronquidos (90 pzas)",
       "categorySlug": "belleza",
+      "subcategorySlug": "cuidado-personal",
       "price": 145.46,
       "previousPrice": 331,
       "discountPercent": 56,
@@ -1075,6 +1379,7 @@
       "id": "ZSSXZM-Y186",
       "name": "Mixsoon Sérum Agua Glaciar",
       "categorySlug": "belleza",
+      "subcategorySlug": "skincare",
       "price": 448,
       "previousPrice": null,
       "discountPercent": null,
@@ -1089,6 +1394,7 @@
       "id": "ZSSXZM-V553",
       "name": "Axis-y Vegan Collagen Eye Serum",
       "categorySlug": "belleza",
+      "subcategorySlug": "skincare",
       "price": 358,
       "previousPrice": null,
       "discountPercent": null,
@@ -1103,6 +1409,7 @@
       "id": "ZSSXZM-LEDC",
       "name": "Genabelle PDRN Ampolla",
       "categorySlug": "belleza",
+      "subcategorySlug": "skincare",
       "price": 1392,
       "previousPrice": null,
       "discountPercent": null,
@@ -1117,6 +1424,7 @@
       "id": "ZSSXZM-A6FJ",
       "name": "Set de 4 Repisas Flotantes",
       "categorySlug": "hogar",
+      "subcategorySlug": "decoracion",
       "price": 199,
       "previousPrice": 229,
       "discountPercent": 13,
@@ -1131,6 +1439,7 @@
       "id": "ZSSXZM-J54D",
       "name": "Estante Organizador Metálico 6 Niveles",
       "categorySlug": "hogar",
+      "subcategorySlug": "decoracion",
       "price": 249,
       "previousPrice": 286,
       "discountPercent": 13,
@@ -1145,6 +1454,7 @@
       "id": "ZSSXZM-N7VM",
       "name": "Alfombra Decorativa Porsche",
       "categorySlug": "hogar",
+      "subcategorySlug": "decoracion",
       "price": 265.04,
       "previousPrice": 510,
       "discountPercent": 48,
@@ -1159,6 +1469,7 @@
       "id": "ZSSXZM-J2ZC",
       "name": "Difusor Humidificador Efecto Llama",
       "categorySlug": "hogar",
+      "subcategorySlug": "iluminacion",
       "price": 256.49,
       "previousPrice": 675,
       "discountPercent": 62,
@@ -1173,6 +1484,7 @@
       "id": "ZSSXZM-QXU7",
       "name": "Perchero Doble con Repisas 1Home",
       "categorySlug": "hogar",
+      "subcategorySlug": "decoracion",
       "price": 668.56,
       "previousPrice": 1096,
       "discountPercent": 39,
@@ -1187,6 +1499,7 @@
       "id": "ZSSXZM-XJVR",
       "name": "Soporte Hollow Knight para Controles",
       "categorySlug": "gamer",
+      "subcategorySlug": "anime",
       "price": 144,
       "previousPrice": 288,
       "discountPercent": 50,
@@ -1201,6 +1514,7 @@
       "id": "ZSSXZM-67V8",
       "name": "Mousepad Gamer RGB 80x30",
       "categorySlug": "gamer",
+      "subcategorySlug": "perifericos",
       "price": 163,
       "previousPrice": 429,
       "discountPercent": 62,
@@ -1215,6 +1529,7 @@
       "id": "ZSSXZM-GKRK",
       "name": "Mouse Logitech G502 Hero",
       "categorySlug": "gamer",
+      "subcategorySlug": "perifericos",
       "price": 1093,
       "previousPrice": 1918,
       "discountPercent": 43,
@@ -1229,6 +1544,7 @@
       "id": "ZSSXZM-7BWM",
       "name": "Teclado Mecánico Thunderobot K78",
       "categorySlug": "gamer",
+      "subcategorySlug": "perifericos",
       "price": 591,
       "previousPrice": 778,
       "discountPercent": 24,
@@ -1243,6 +1559,7 @@
       "id": "ZSSXZM-JBNN",
       "name": "Bebedero y Dispensador Automático 2 en 1",
       "categorySlug": "mascotas",
+      "subcategorySlug": "comederos",
       "price": 533.9,
       "previousPrice": null,
       "discountPercent": null,
@@ -1257,6 +1574,7 @@
       "id": "ZSSXZM-NGJF",
       "name": "Cama Antiestrés Perro/Gato (80x75)",
       "categorySlug": "mascotas",
+      "subcategorySlug": "camas",
       "price": 459.94,
       "previousPrice": 622,
       "discountPercent": 26,
@@ -1271,6 +1589,7 @@
       "id": "ZSSXZM-PFKW",
       "name": "Kit de Aseo para Mascotas (10 pzas)",
       "categorySlug": "mascotas",
+      "subcategorySlug": "aseo-mascota",
       "price": 178.88,
       "previousPrice": 199,
       "discountPercent": 10,
@@ -1285,6 +1604,7 @@
       "id": "ZSSXZM-9ZCW",
       "name": "7 Juguetes de Cuerda para Perro",
       "categorySlug": "mascotas",
+      "subcategorySlug": "juguetes-mascota",
       "price": 182.07,
       "previousPrice": 289,
       "discountPercent": 37,
@@ -1299,6 +1619,7 @@
       "id": "ZSSXZM-B3JX",
       "name": "Lámpara de Luna 3D",
       "categorySlug": "hogar",
+      "subcategorySlug": "iluminacion",
       "price": 229,
       "previousPrice": null,
       "discountPercent": null,
@@ -1313,6 +1634,7 @@
       "id": "ZSSXZM-NY4K",
       "name": "Proyector Astronauta Galaxia",
       "categorySlug": "hogar",
+      "subcategorySlug": "iluminacion",
       "price": 183,
       "previousPrice": 381,
       "discountPercent": 52,
@@ -1327,6 +1649,7 @@
       "id": "ZSSXZM-U632",
       "name": "Lámpara Astronauta Saturno",
       "categorySlug": "hogar",
+      "subcategorySlug": "iluminacion",
       "price": 79,
       "previousPrice": 144,
       "discountPercent": 45,
@@ -1341,6 +1664,7 @@
       "id": "ZSSXZM-5PA7",
       "name": "Lámpara Cápsula Goku Dragon Ball",
       "categorySlug": "hogar",
+      "subcategorySlug": "iluminacion",
       "price": 549,
       "previousPrice": null,
       "discountPercent": null,
@@ -1354,7 +1678,8 @@
     {
       "id": "ZSSXZM-45DY",
       "name": "Perro Eléctrico de Peluche",
-      "categorySlug": "regalos",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "figuras",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1368,7 +1693,8 @@
     {
       "id": "ZSSXZM-GMNU",
       "name": "Mascota Virtual con Llavero (10 pzas)",
-      "categorySlug": "regalos",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "figuras",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1382,7 +1708,8 @@
     {
       "id": "ZSSXZM-KXCZ",
       "name": "Muñeca Reborn 48 cm",
-      "categorySlug": "regalos",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "munecas",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1396,7 +1723,8 @@
     {
       "id": "ZSSXZM-4SVL",
       "name": "Patines 4 Ruedas LED Niña",
-      "categorySlug": "regalos",
+      "categorySlug": "deportes",
+      "subcategorySlug": "aire-libre",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1410,7 +1738,8 @@
     {
       "id": "ZSSXZM-BA0T",
       "name": "Realme Air 8 Pro Buds",
-      "categorySlug": "audifonos",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "audifonos",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1424,7 +1753,8 @@
     {
       "id": "ZSSXZM-DW6M",
       "name": "Realme Buds T310",
-      "categorySlug": "audifonos",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "audifonos",
       "price": 601.71,
       "previousPrice": 1180,
       "discountPercent": 49,
@@ -1438,7 +1768,8 @@
     {
       "id": "ZSSXZM-RSAT",
       "name": "Realme Buds T500 Pro",
-      "categorySlug": "audifonos",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "audifonos",
       "price": 739,
       "previousPrice": 1087,
       "discountPercent": 32,
@@ -1453,6 +1784,7 @@
       "id": "ZSSXZM-8DNZ",
       "name": "Dispensador Automático",
       "categorySlug": "mascotas",
+      "subcategorySlug": "comederos",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1467,6 +1799,7 @@
       "id": "ZSSXZM-BW9R",
       "name": "Cama Redonda Anti-Ansiedad (60cm)",
       "categorySlug": "mascotas",
+      "subcategorySlug": "camas",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1481,6 +1814,7 @@
       "id": "ZSSXZM-B234",
       "name": "Bebedero Automático",
       "categorySlug": "mascotas",
+      "subcategorySlug": "comederos",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1495,6 +1829,7 @@
       "id": "ZSSXZM-ZDPZ",
       "name": "Kit de Limpieza y Cepillo a Vapor",
       "categorySlug": "mascotas",
+      "subcategorySlug": "aseo-mascota",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1509,6 +1844,7 @@
       "id": "ZSSXZM-C1KZ",
       "name": "Peluche Resistente",
       "categorySlug": "mascotas",
+      "subcategorySlug": "juguetes-mascota",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1522,7 +1858,8 @@
     {
       "id": "ZSSXZM-RLW7",
       "name": "Adornos Acrílicos de Cristal (36 pzas)",
-      "categorySlug": "regalos",
+      "categorySlug": "hogar",
+      "subcategorySlug": "navidad",
       "price": 198.47,
       "previousPrice": 248,
       "discountPercent": 20,
@@ -1536,7 +1873,8 @@
     {
       "id": "ZSSXZM-N91E",
       "name": "Árbol de Navidad 1.6 m",
-      "categorySlug": "regalos",
+      "categorySlug": "hogar",
+      "subcategorySlug": "navidad",
       "price": 318,
       "previousPrice": 994,
       "discountPercent": 68,
@@ -1550,7 +1888,8 @@
     {
       "id": "ZSSXZM-GG43",
       "name": "Cascada de Luces 6 m 300 LED",
-      "categorySlug": "regalos",
+      "categorySlug": "hogar",
+      "subcategorySlug": "navidad",
       "price": 148,
       "previousPrice": 296,
       "discountPercent": 50,
@@ -1564,7 +1903,8 @@
     {
       "id": "ZSSXZM-AJ9W",
       "name": "Proyector de Navidad LED 16 patrones",
-      "categorySlug": "regalos",
+      "categorySlug": "hogar",
+      "subcategorySlug": "navidad",
       "price": 147,
       "previousPrice": 294,
       "discountPercent": 50,
@@ -1578,7 +1918,8 @@
     {
       "id": "ZSSXZM-4RMC",
       "name": "Correas Gymreapers",
-      "categorySlug": "regalos",
+      "categorySlug": "deportes",
+      "subcategorySlug": "gym",
       "price": 1243,
       "previousPrice": null,
       "discountPercent": null,
@@ -1592,7 +1933,8 @@
     {
       "id": "ZSSXZM-YUTW",
       "name": "Cinturón Cobras Grips Viper",
-      "categorySlug": "regalos",
+      "categorySlug": "deportes",
+      "subcategorySlug": "gym",
       "price": 290,
       "previousPrice": null,
       "discountPercent": null,
@@ -1606,7 +1948,8 @@
     {
       "id": "ZSSXZM-43MN",
       "name": "Guantes Adidas Entrenamiento",
-      "categorySlug": "regalos",
+      "categorySlug": "deportes",
+      "subcategorySlug": "gym",
       "price": 649,
       "previousPrice": null,
       "discountPercent": null,
@@ -1620,7 +1963,8 @@
     {
       "id": "ZSSXZM-BL2Z",
       "name": "Shaker Blender Bottle 828ml",
-      "categorySlug": "regalos",
+      "categorySlug": "deportes",
+      "subcategorySlug": "gym",
       "price": 409,
       "previousPrice": null,
       "discountPercent": null,
@@ -1634,7 +1978,8 @@
     {
       "id": "ZSSXZM-1Z8J",
       "name": "Balón Oka Match 3.0 N°4",
-      "categorySlug": "regalos",
+      "categorySlug": "deportes",
+      "subcategorySlug": "aire-libre",
       "price": 389.25,
       "previousPrice": 519,
       "discountPercent": 25,
@@ -1648,7 +1993,8 @@
     {
       "id": "ZSSXZM-HB7M",
       "name": "Bicicleta Infantil R-12 con Llantitas",
-      "categorySlug": "regalos",
+      "categorySlug": "deportes",
+      "subcategorySlug": "aire-libre",
       "price": 1698,
       "previousPrice": 1998,
       "discountPercent": 15,
@@ -1662,7 +2008,8 @@
     {
       "id": "ZSSXZM-QV9Z",
       "name": "Auto Control Remoto 1:18",
-      "categorySlug": "regalos",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "vehiculos",
       "price": 195.2,
       "previousPrice": 315,
       "discountPercent": 38,
@@ -1676,7 +2023,8 @@
     {
       "id": "ZSSXZM-EED2",
       "name": "Rompecabezas 3D Casco Mandalorian",
-      "categorySlug": "regalos",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "figuras",
       "price": 243.64,
       "previousPrice": 316,
       "discountPercent": 23,
@@ -1690,7 +2038,8 @@
     {
       "id": "ZSSXZM-654C",
       "name": "Xbox Series X 1TB (Reacondicionada)",
-      "categorySlug": "regalos",
+      "categorySlug": "gamer",
+      "subcategorySlug": "consolas",
       "price": 19599,
       "previousPrice": 22021,
       "discountPercent": 11,
@@ -1704,7 +2053,8 @@
     {
       "id": "ZSSXZM-5RJ0",
       "name": "Monster High Draculaura Skulltimate",
-      "categorySlug": "regalos",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "munecas",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1718,7 +2068,8 @@
     {
       "id": "ZSSXZM-F0CQ",
       "name": "Barbie Cámper de los Sueños",
-      "categorySlug": "regalos",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "munecas",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1732,7 +2083,8 @@
     {
       "id": "ZSSXZM-5NE3",
       "name": "Bicicleta Infantil R-16 Niña",
-      "categorySlug": "regalos",
+      "categorySlug": "deportes",
+      "subcategorySlug": "aire-libre",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1746,7 +2098,8 @@
     {
       "id": "ZSSXZM-9V76",
       "name": "Carriola para Muñeca",
-      "categorySlug": "regalos",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "munecas",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1761,6 +2114,7 @@
       "id": "ZSSXZM-6A2H",
       "name": "Afnan 9pm Elixir",
       "categorySlug": "belleza",
+      "subcategorySlug": "perfumes",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1775,6 +2129,7 @@
       "id": "ZSSXZM-BE61",
       "name": "Nautica Voyage",
       "categorySlug": "belleza",
+      "subcategorySlug": "perfumes",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1789,6 +2144,7 @@
       "id": "ZSSXZM-EZ0P",
       "name": "Armaf Club De Nuit Sillage",
       "categorySlug": "belleza",
+      "subcategorySlug": "perfumes",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1803,6 +2159,7 @@
       "id": "ZSSXZM-AXFH",
       "name": "Montblanc Legend",
       "categorySlug": "belleza",
+      "subcategorySlug": "perfumes",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1817,6 +2174,7 @@
       "id": "ZSSXZM-M820",
       "name": "Rasasi Hawas Malibu",
       "categorySlug": "belleza",
+      "subcategorySlug": "perfumes",
       "price": null,
       "previousPrice": null,
       "discountPercent": null,
@@ -1830,7 +2188,8 @@
     {
       "id": "ZSSXZM-E7C7",
       "name": "Figura Doctor Doom Titan Series",
-      "categorySlug": "regalos",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "figuras",
       "price": 299,
       "previousPrice": null,
       "discountPercent": null,
@@ -1844,7 +2203,8 @@
     {
       "id": "ZSSXZM-LU8R",
       "name": "Buzz Lightyear Parlante",
-      "categorySlug": "regalos",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "figuras",
       "price": 398.57,
       "previousPrice": 578,
       "discountPercent": 31,
@@ -1858,7 +2218,8 @@
     {
       "id": "ZSSXZM-SJVH",
       "name": "Carro Control Remoto Spider",
-      "categorySlug": "regalos",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "vehiculos",
       "price": 289.06,
       "previousPrice": 498,
       "discountPercent": 42,
@@ -1872,7 +2233,8 @@
     {
       "id": "ZSSXZM-BNZU",
       "name": "Hot Wheels Pack 5 autos",
-      "categorySlug": "regalos",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "vehiculos",
       "price": 157.45,
       "previousPrice": 219,
       "discountPercent": 28,
@@ -1887,6 +2249,7 @@
       "id": "ZSSXZM-J3G1",
       "name": "Rubor líquido Pink Up (Mauve)",
       "categorySlug": "belleza",
+      "subcategorySlug": "maquillaje",
       "price": 99,
       "previousPrice": 129,
       "discountPercent": 23,
@@ -1901,6 +2264,7 @@
       "id": "ZSSXZM-6L7Y",
       "name": "Beauty Creations Liquid Blush",
       "categorySlug": "belleza",
+      "subcategorySlug": "maquillaje",
       "price": 161.1,
       "previousPrice": 179,
       "discountPercent": 10,
@@ -1915,6 +2279,7 @@
       "id": "ZSSXZM-LWCL",
       "name": "Paleta Duet Mini Beauty Creations",
       "categorySlug": "belleza",
+      "subcategorySlug": "maquillaje",
       "price": 208.8,
       "previousPrice": 232,
       "discountPercent": 10,
@@ -1929,6 +2294,7 @@
       "id": "ZSSXZM-FWYY",
       "name": "Polvo Mineral Pink Up",
       "categorySlug": "belleza",
+      "subcategorySlug": "maquillaje",
       "price": 148.52,
       "previousPrice": 188,
       "discountPercent": 21,
@@ -1942,7 +2308,8 @@
     {
       "id": "ZSSXZM-H9GM",
       "name": "Mini Árbol de Navidad 60 cm",
-      "categorySlug": "regalos",
+      "categorySlug": "hogar",
+      "subcategorySlug": "navidad",
       "price": 378.45,
       "previousPrice": 511,
       "discountPercent": 26,
@@ -1956,7 +2323,8 @@
     {
       "id": "ZSSXZM-U131",
       "name": "Pack 2 Series LED 10m",
-      "categorySlug": "regalos",
+      "categorySlug": "hogar",
+      "subcategorySlug": "navidad",
       "price": 98.4,
       "previousPrice": 394,
       "discountPercent": 75,
@@ -1970,7 +2338,8 @@
     {
       "id": "ZSSXZM-ZH2K",
       "name": "Pack 2 Gorros de Santa LED",
-      "categorySlug": "regalos",
+      "categorySlug": "hogar",
+      "subcategorySlug": "navidad",
       "price": 265.68,
       "previousPrice": 590,
       "discountPercent": 55,
@@ -1984,7 +2353,8 @@
     {
       "id": "ZSSXZM-BT85",
       "name": "Set Botas Navideñas 47 cm",
-      "categorySlug": "regalos",
+      "categorySlug": "hogar",
+      "subcategorySlug": "navidad",
       "price": 302.99,
       "previousPrice": 705,
       "discountPercent": 57,
@@ -1998,7 +2368,8 @@
     {
       "id": "ZSSXZM-EQ38",
       "name": "Lenovo LOQ (RTX 5050, 32GB)",
-      "categorySlug": "gamer",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "laptops",
       "price": 31999,
       "previousPrice": null,
       "discountPercent": null,
@@ -2012,7 +2383,8 @@
     {
       "id": "ZSSXZM-7GB3",
       "name": "HP Omen 16 (i7, RTX 5060)",
-      "categorySlug": "gamer",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "laptops",
       "price": 35889,
       "previousPrice": null,
       "discountPercent": null,
@@ -2026,7 +2398,8 @@
     {
       "id": "ZSSXZM-RA8P",
       "name": "Asus TUF F15 (i5, RTX 3050)",
-      "categorySlug": "gamer",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "laptops",
       "price": 28814,
       "previousPrice": null,
       "discountPercent": null,
@@ -2040,7 +2413,8 @@
     {
       "id": "ZSSXZM-UKBB",
       "name": "ASUS TUF F16 (i7, RTX 5060)",
-      "categorySlug": "gamer",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "laptops",
       "price": 42999,
       "previousPrice": null,
       "discountPercent": null,
@@ -2054,7 +2428,8 @@
     {
       "id": "ZSSXZM-FU47",
       "name": "Mini Laptop Educativa",
-      "categorySlug": "gamer",
+      "categorySlug": "tecnologia",
+      "subcategorySlug": "laptops",
       "price": 173,
       "previousPrice": null,
       "discountPercent": null,
