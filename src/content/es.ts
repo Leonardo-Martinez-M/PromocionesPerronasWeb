@@ -1,28 +1,12 @@
-/** Todos los textos visibles de la página, en un solo lugar. */
+/** Centralized user-facing Spanish copy used across the site. */
 export const siteContent = {
-  brandName: "Promociones Perronas",
-  links: {
-    whatsappChannel: "https://whatsapp.com/channel/0029Vb8g6SK65yD9mkeFFm0z",
-    tiktok: "https://www.tiktok.com/@promocionesperronas",
-    instagram: "https://www.instagram.com/promocionesperronas",
-    facebook: "https://www.facebook.com/search/top?q=Promociones%20Perronas",
-  },
   header: {
     whatsappButton: "Canal de WhatsApp",
   },
-  hero: {
-    title: ["Ofertas", "que sí valen", "la pena"],
-    description:
-      "Encontramos lo mejor de Mercado Libre por menos. Copia el código, pégalo en el buscador y compra con la misma garantía de siempre.",
-    primaryAction: "Ver ofertas de hoy",
-    secondaryAction: "Cómo usar los códigos",
-    featuredLabel: "El más visto en TikTok",
-  },
-  ticker: "Precios que bajan todos los días",
   categories: {
     title: "Elige tu categoría",
-    subtitle: (total: number) => `Más de ${total} productos recomendados en TikTok`,
-    count: (total: number) => `${total} recomendaciones`,
+    description: "Recomendaciones calidad-precio organizadas por tipo de producto.",
+    count: (total: number) => `${total} productos`,
   },
   products: {
     count: (total: number) => `${total} productos`,
@@ -32,25 +16,86 @@ export const siteContent = {
     viewOnMercadoLibre: "Ver en Mercado Libre",
     priceUnavailable: "Ver precio",
     photoPlaceholder: "Foto de Mercado Libre",
+    savings: (amount: string) => `Ahorras ${amount}`,
+    watchOnTikTok: "Ver en TikTok",
+    codeCopiedToast: "Código copiado · Pégalo en Mercado Libre",
   },
   howToBuy: {
-    title: "Así compras con nuestros códigos",
+    title: "Así de fácil compras nuestras recomendaciones",
+    description: "Cuatro pasos rápidos. Compras directamente en Mercado Libre, al mismo precio y con tu garantía de siempre.",
     steps: [
-      { title: "Copia el código", text: "Cada producto trae uno, por ejemplo ZSSXZM-YS9D." },
-      { title: "Pégalo en Mercado Libre", text: "En el buscador de la app o la página. Te lleva directo al producto." },
-      { title: "Compra como siempre", text: "Pagas lo mismo y tienes la garantía de Mercado Libre. Tú ahorras y nos apoyas." },
+      { title: "Copia el código o ve directo", text: "Copia el código del producto o toca el botón amarillo para ir directo a Mercado Libre." },
+      { title: "Abre Mercado Libre", text: "Entra a la app o a la página de Mercado Libre e inicia sesión con tu cuenta." },
+      { title: "Pégalo en el buscador", text: "Pega el código en la barra de búsqueda. Te lleva directo al producto que recomendamos." },
+      { title: "Revisa y compra", text: "Checa precio, envío y opiniones, y paga como siempre. Tienes la misma garantía de Mercado Libre." },
+    ],
+    openMercadoLibre: "Abrir Mercado Libre",
+  },
+  faq: {
+    title: "Lo que todos preguntan antes de comprar",
+    contactPrompt: "¿Te quedó otra duda?",
+    contactLink: "Escríbenos",
+    items: [
+      {
+        question: "¿Me sale más caro comprar desde sus enlaces?",
+        answer: "No. Pagas exactamente el mismo precio. Mercado Libre nos da una pequeña comisión por recomendarte el producto, y eso no se suma a lo que pagas.",
+      },
+      {
+        question: "¿Es seguro?",
+        answer: "Sí. Nosotros no vendemos nada: el enlace o el código te lleva a la publicación en Mercado Libre y ahí pagas, con su Compra Protegida y sus políticas de devolución.",
+      },
+      {
+        question: "¿Por qué el precio no coincide con el de la página?",
+        answer: "Los precios y descuentos en Mercado Libre cambian seguido. Los actualizamos con frecuencia, pero el precio que cuenta siempre es el que ves en Mercado Libre al momento de comprar.",
+      },
+      {
+        question: "¿Cómo eligen los productos?",
+        answer: "Buscamos lo que tiene buena relación calidad-precio, buenas opiniones y vendedores confiables, y lo compartimos en nuestras redes.",
+      },
+      {
+        question: "Tengo un problema con mi pedido, ¿qué hago?",
+        answer: "Como la compra es directamente en Mercado Libre, el envío, las devoluciones y las garantías se resuelven desde \"Mis compras\" en tu cuenta de Mercado Libre.",
+      },
+      {
+        question: "¿Cómo me entero de las nuevas ofertas?",
+        answer: "Únete al canal de WhatsApp: ahí avisamos primero cuando algo baja de precio. También publicamos selecciones en TikTok, Instagram y Facebook.",
+      },
     ],
   },
   whatsapp: {
-    title: ["Las ofertas llegan", "primero al canal"],
-    description: "Cuando algo baja de precio, lo mandamos al canal de WhatsApp antes que a TikTok.",
-    action: "Unirme al canal",
+    title: "Las ofertas llegan primero al canal",
+    cta: "Únete al canal de WhatsApp",
+    description: "Publicamos las mejores ofertas y bajadas de precio en WhatsApp antes que en redes. Sin spam, solo lo que sí vale la pena.",
   },
   footer: {
-    description: "Recomendaciones calidad-precio de Mercado Libre, probadas por miles de personas en TikTok.",
+    description: "Selección diaria de ofertas y recomendaciones calidad-precio en tecnología, hogar, moda, belleza, mascotas y más.",
     categoriesTitle: "Categorías",
     socialTitle: "Síguenos",
+    legalLinks: [
+      { label: "Ayuda y cómo comprar", href: "/ayuda" },
+      { label: "Contacto", href: "/ayuda#contacto" },
+      { label: "Privacidad", href: "/ayuda#privacidad" },
+      { label: "Términos", href: "/ayuda#terminos" },
+      { label: "Cookies", href: "/ayuda#cookies" },
+    ],
     legal:
-      "Somos socios de ventas de Mercado Libre. Los precios cambian seguido; el precio final es el que ves en Mercado Libre.",
+      "Somos afiliados de Mercado Libre. Los precios cambian seguido; el precio final es el que ves en Mercado Libre.",
+    copyright: (name: string) => `© ${name}. Todos los derechos reservados.`,
+  },
+  consent: {
+    title: "Aviso de cookies",
+    message: "Usamos analítica anónima para saber qué ofertas te sirven más. Solo se activa si aceptas.",
+    policyLink: "Política de cookies",
+    accept: "Aceptar",
+    reject: "Solo necesarias",
+    analyticsTitle: "Analítica anónima",
+    analyticsDescription: "Google Analytics cuenta visitas y clics sin identificarte, sin remarketing ni publicidad.",
+    statusGranted: "Activada. Gracias por ayudarnos a recomendar mejor.",
+    statusDenied: "Desactivada. No se envía nada a Google Analytics.",
+    statusPending: "Todavía no eliges.",
+  },
+  penguinBuddy: {
+    label: "Mascota de Promociones Perronas: pícale",
+    messages: ["Ofertas frescas", "Checa este precio", "Esto vuela", "Buen hallazgo", "¿Te lo llevas hoy?"],
   },
 } as const;

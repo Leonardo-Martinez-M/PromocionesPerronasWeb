@@ -1,34 +1,92 @@
-import type { Metadata } from "next";
-import { Barlow_Condensed, Familjen_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { SiteHeader } from "@/features/site-header/SiteHeader";
 import { SiteFooter } from "@/features/site-footer/SiteFooter";
+import { siteConfig } from "@/config/siteConfig";
+import { Analytics } from "@/features/consent/Analytics";
+import { ConsentBanner } from "@/features/consent/ConsentBanner";
+import { themeScript } from "@/features/theme/themeScript";
+import { CopyToast } from "@/shared/ui/CopyToast";
+import { BottomNav } from "@/features/bottom-nav/BottomNav";
+import { ProductSheet } from "@/features/product-sheet/ProductSheet";
+import { getCategoriesWithProducts } from "@/services/catalog";
+import { Splash } from "@/features/splash/Splash";
+import { splashScript } from "@/features/splash/splashScript";
 import "./globals.css";
 
-const barlowCondensed = Barlow_Condensed({
-  variable: "--font-barlow-condensed",
+// Tipografía única del sitio: Plus Jakarta Sans.
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
-  weight: ["800"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const familjenGrotesk = Familjen_Grotesk({
-  variable: "--font-familjen",
-  subsets: ["latin"],
-});
+const title = `${siteConfig.name} | Ofertas y recomendaciones calidad-precio todos los días`;
+const description =
+  "Selección diaria de ofertas y recomendaciones calidad-precio en tecnología, hogar, moda, belleza, mascotas y más. Enlaces directos y códigos para comprar fácil y seguro.";
 
 export const metadata: Metadata = {
-  title: "Promociones Perronas | Ofertas de Mercado Libre que sí valen la pena",
-  description:
-    "Recomendaciones calidad-precio de Mercado Libre: audífonos, relojes, mochilas, gamer y más, con códigos para encontrarlos al instante.",
+  metadataBase: new URL(siteConfig.url),
+  title: { default: title, template: `%s | ${siteConfig.name}` },
+  description,
+  applicationName: siteConfig.name,
+  keywords: [
+    "ofertas México",
+    "promociones perronas",
+    "recomendaciones calidad-precio",
+    "descuentos diarios",
+    "ofertas Mercado Libre",
+    "recomendaciones TikTok",
+  ],
+  alternates: { canonical: "/" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_MX",
+    url: "/",
+    siteName: siteConfig.name,
+    title,
+    description,
+  },
+  twitter: { card: "summary_large_image", title, description },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAF9F6" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
+};
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const categoryNames = Object.fromEntries((await getCategoriesWithProducts(0)).map((cat) => [cat.slug, cat.name]));
+
   return (
-    <html lang="es-MX" className={`${barlowCondensed.variable} ${familjenGrotesk.variable} antialiased`}>
+    <html
+      lang="es-MX"
+      className={`${plusJakarta.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript + splashScript }} />
+      </head>
       <body className="min-h-dvh">
+        <Splash />
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
+        <ConsentBanner />
+        <CopyToast />
+        <BottomNav />
+        <ProductSheet categoryNames={categoryNames} tiktokProfileUrl={siteConfig.links.tiktok} />
+        <Analytics gaId={siteConfig.gaId} />
       </body>
     </html>
   );

@@ -1,97 +1,312 @@
 @import "tailwindcss";
 
+/* Modo oscuro por clase en <html> (lo pone el interruptor). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Promociones Perronas — brand design tokens */
 @theme {
-  --color-ink: #000000;
-  --color-coal: #141210;
-  --color-coal-light: #1f1c19;
-  --color-line: #2a2622;
-  --color-mute: #a39e98;
-  --color-fire: #ff7a00;
-  --color-sale: #e3171e;
+  /* Superficies: fondo cálido, tarjetas blancas, tinta negra */
+  --color-paper: #FAF9F6;
+  --color-paper-alt: #F1EFEA;
+  --color-surface: #F1EFEA;
+  --color-glass: #FFFFFF;
+  --color-ink: #111111;
+  --color-line: #E7E5E0;
+  --color-mute: #5C6470;
+  --color-night: #111111;
 
-  --font-display: var(--font-barlow-condensed);
-  --font-sans: var(--font-familjen);
+  /* Brand accents: penguin sky blue and Mercado Libre yellow. */
+  --color-sky: #4CC3F7;
+  --color-brand: #FFE600;
+  --color-brand-hover: #F5D500;
+
+  /* Descuentos en rojo sólido */
+  --color-sale: #E3171E;
+  --color-chip: #FFFFFF;
+  --color-chip-green: #25D366;
+  --color-skeleton: #ECEAE5;
+  --color-skeleton-hi: #F6F5F1;
+
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Curvas de movimiento compartidas */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
 }
 
-html {
-  scroll-behavior: smooth;
+/* Títulos: Plus Jakarta extra negrita y apretada, como el logotipo. */
+@utility display {
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
 }
 
-body {
-  background: var(--color-ink);
-  color: #ffffff;
-  font-family: var(--font-sans), system-ui, sans-serif;
-}
-
-::selection {
-  background: var(--color-fire);
-  color: #000;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-fire);
-  outline-offset: 3px;
-}
-
-/* Títulos tipo cartel de oferta. En la capa "components" para que las utilidades de Tailwind lo puedan ajustar. */
-@layer components {
-  .display {
-    font-family: var(--font-display), sans-serif;
-    font-weight: 800;
-    text-transform: uppercase;
-    line-height: 0.86;
-    letter-spacing: -0.01em;
+/* Botón con texto que rueda hacia arriba al pasar el mouse (ver RollText). */
+@utility roll {
+  display: inline-grid;
+  overflow: hidden;
+  & > span {
+    grid-area: 1 / 1;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  & > span + span {
+    transform: translateY(110%);
   }
 }
 
-/* Fuego: la llama cambia de forma en bucle */
-@keyframes flame-outer {
-  0%, 100% { transform: scale(1, 1) skewX(0deg); }
-  33% { transform: scale(0.96, 1.08) skewX(-3deg); }
-  66% { transform: scale(1.04, 0.95) skewX(3deg); }
+/*
+ * Efectos de botones: cada control usa UNA de estas cuatro clases según lo que es.
+ *  fx-press  Botones con texto (comprar, WhatsApp, TikTok, mostrar más): suben un poco al pasar
+ *            el mouse y se hunden al tocarlos.
+ *  fx-pop    Botones redondos de solo icono (favorito, cerrar, tema, redes, flechas): crecen e
+ *            inclinan con rebote y se encogen al tocarlos, igual que el corazón.
+ *  fx-chip   Píldoras de filtro y pestañas: se hunden al tocarlas y rebotan al quedar elegidas.
+ *  fx-link   Enlaces de texto: el icono rebota y el texto se subraya de izquierda a derecha.
+ *  fx-card   Tarjetas interactivas (categorías, productos, accesos): elevación sutil y sombra suave.
+ */
+@utility fx-card {
+  transition: transform 0.35s var(--ease-soft), box-shadow 0.35s var(--ease-soft);
+  @media (hover: hover) {
+    &:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -22px rgb(0 0 0 / 0.35); }
+  }
 }
 
-@keyframes flame-inner {
-  0%, 100% { transform: scale(1, 1); }
-  50% { transform: scale(0.9, 1.12); }
+@utility fx-press {
+  transition: transform 0.25s var(--ease-soft), background-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease;
+  @media (hover: hover) {
+    &:hover { transform: translateY(-1.5px); box-shadow: 0 10px 22px -16px rgb(0 0 0 / 0.35); }
+  }
+  &:active { transform: translateY(0) scale(0.97); transition-duration: 0.1s; }
 }
 
-@keyframes flame-glow {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 0.55; }
+@utility fx-pop {
+  transition: transform 0.25s var(--ease-soft), background-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease;
+  @media (hover: hover) {
+    &:hover { transform: scale(1.05); }
+  }
+  &:active { transform: scale(0.92); transition-duration: 0.1s; }
 }
 
-.flame-outer {
-  transform-origin: 50% 100%;
-  animation: flame-outer 1.6s ease-in-out infinite;
+@utility fx-chip {
+  transition: transform 0.25s var(--ease-soft), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  @media (hover: hover) {
+    &:hover { transform: translateY(-1px); }
+  }
+  &:active { transform: scale(0.96); transition-duration: 0.1s; }
 }
 
-.flame-inner {
-  transform-origin: 50% 100%;
-  animation: flame-inner 1.6s ease-in-out infinite;
-  animation-delay: -0.3s;
+@utility fx-link {
+  transition: color 0.2s ease;
+  & > svg, & > img { transition: transform 0.25s var(--ease-soft); }
+  & > span {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1.5px no-repeat;
+    transition: background-size 0.3s var(--ease-soft);
+  }
+  @media (hover: hover) {
+    &:hover > svg, &:hover > img { transform: scale(1.06); }
+    &:hover > span { background-size: 100% 1.5px; }
+  }
 }
 
-.flame-glow {
-  animation: flame-glow 2.4s ease-in-out infinite;
-}
-
-/* Cinta de ofertas en bucle infinito */
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.ticker-track {
-  animation: ticker 28s linear infinite;
-}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .flame-outer,
-  .flame-inner,
-  .flame-glow,
-  .ticker-track {
-    animation: none;
+  .fx-press, .fx-pop, .fx-chip, .fx-card, .fx-link > svg, .fx-link > img { transform: none !important; animation: none !important; }
+}
+
+/* El buscador usa su propio botón de borrar: se oculta la X nativa del navegador. */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration { appearance: none; }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    @apply motion-reduce:scroll-auto;
   }
+
+  body {
+    @apply bg-paper font-sans text-ink;
+  }
+
+  ::selection {
+    @apply bg-sky text-[#111];
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-ink;
+  }
+}
+
+/* Modo oscuro: negro puro, donde el logo se ve como sticker. */
+.dark {
+  color-scheme: dark;
+  --color-paper: #000000;
+  --color-paper-alt: #0F1115;
+  --color-surface: #0F1115;
+  --color-glass: #0F1115;
+  --color-ink: #FFFFFF;
+  --color-line: #22262E;
+  --color-mute: #9AA1AB;
+  --color-chip: #0F1115;
+  --color-skeleton: #15181D;
+  --color-skeleton-hi: #1E222A;
+}
+
+/* Acordeón de preguntas: abre y cierra con altura animada (navegadores que lo soportan). */
+.faq {
+  interpolate-size: allow-keywords;
+}
+.faq::details-content {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.35s allow-discrete;
+}
+.faq[open]::details-content {
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq::details-content { transition: none; }
+}
+
+/* Brillo de carga para fotos y tarjetas */
+.skeleton {
+  background: linear-gradient(100deg, var(--color-skeleton) 30%, var(--color-skeleton-hi) 50%, var(--color-skeleton) 70%);
+  background-size: 300% 100%;
+  animation: skeleton-shimmer 1.3s ease-in-out infinite;
+}
+@keyframes skeleton-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
+
+/* Rueda del texto al pasar el mouse por el botón que lo contiene */
+.group:hover .roll > span:first-child,
+.group:focus-visible .roll > span:first-child { transform: translateY(-110%); }
+.group:hover .roll > span + span,
+.group:focus-visible .roll > span + span { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .roll > span { transition: none; }
+}
+
+/* Entrada ligada al scroll gestionada en React por <InView> (motion/react). */
+
+/* Hoja de detalle: fondo y entrada suaves */
+dialog.sheet::backdrop {
+  background: rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(4px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sheet[open] { animation: sheet-in 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
+}
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Balanceo suave de la mascota */
+@keyframes buddy-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* ===== Pantalla de bienvenida (solo la primera vez en la sesión) ===== */
+.splash-off #splash { display: none; }
+
+.splash {
+  /* Si algo falla, se retira sola a los 4 s */
+  animation: splash-fallback-out 0.85s cubic-bezier(0.76, 0, 0.24, 1) 4.5s forwards;
+}
+.splash[data-phase="leave"] { animation: splash-curtain-out 0.85s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+.splash[data-phase="leave"] .splash-inner { animation: splash-inner-out 0.45s cubic-bezier(0.5, 0, 0.75, 0) forwards; }
+
+.splash-penguin { animation: splash-penguin-in 0.8s var(--ease-bounce) 0.05s both, splash-bob 1.6s ease-in-out 0.9s infinite; }
+.splash-letter { display: inline-block; animation: splash-letter-in 0.6s var(--ease-bounce) both; animation-delay: calc(var(--i) * 28ms + 260ms); }
+.splash-dot { animation: splash-dot-in 0.5s var(--ease-bounce) both; animation-delay: calc(var(--i) * 28ms + 420ms); }
+.splash-fill { animation: splash-fill 1.5s var(--ease-soft) 0.3s both; }
+.splash-ring { animation: splash-ring 1.8s var(--ease-soft) 0.4s infinite; }
+
+@keyframes splash-penguin-in {
+  0% { transform: scale(0) rotate(-25deg); }
+  60% { transform: scale(1.12) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes splash-bob {
+  0%, 100% { translate: 0 0; rotate: -4deg; }
+  50% { translate: 0 -8px; rotate: 4deg; }
+}
+@keyframes splash-letter-in {
+  from { transform: translateY(115%); }
+  to { transform: translateY(0); }
+}
+@keyframes splash-dot-in {
+  from { transform: translateY(-120%) scale(0); }
+  to { transform: none; }
+}
+@keyframes splash-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes splash-ring {
+  from { transform: scale(0.6); opacity: 0.7; }
+  to { transform: scale(1.9); opacity: 0; }
+}
+@keyframes splash-fallback-out {
+  0% { transform: translateY(0); border-radius: 0; }
+  100% { transform: translateY(-100%); border-radius: 0 0 50% 50% / 0 0 min(160px, 18dvh) min(160px, 18dvh); visibility: hidden; }
+}
+@keyframes splash-curtain-out {
+  0% { transform: translateY(0); border-radius: 0; }
+  100% { transform: translateY(-100%); border-radius: 0 0 50% 50% / 0 0 min(160px, 18dvh) min(160px, 18dvh); visibility: hidden; }
+}
+@keyframes splash-inner-out {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(14px) scale(1.04, 0.94); }
+  100% { transform: translateY(-80px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-penguin, .splash-letter, .splash-dot, .splash-fill, .splash-ring { animation: none; }
+  .splash, .splash[data-phase="leave"] { animation: splash-fade 0.3s ease forwards; animation-delay: 0s; }
+  .splash:not([data-phase="leave"]) { animation-delay: 4s; }
+  .splash[data-phase="leave"] .splash-inner { animation: none; }
+}
+@keyframes splash-fade { to { opacity: 0; visibility: hidden; } }
+
+/* Cápsula de la barra: al llegar a otro icono se aplasta y rebota como gelatina */
+.nav-jelly { animation: nav-jelly 0.62s var(--ease-soft) 0.12s; }
+@keyframes nav-jelly {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.06, 0.84); }
+  55% { transform: scale(0.97, 1.06); }
+  78% { transform: scale(1.015, 0.98); }
+  100% { transform: scale(1, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-jelly { animation: none; }
+}
+
+/* Cortina de transición al cambiar entre modo claro y oscuro (mismo gesto que la pantalla de bienvenida, sin logo) */
+.theme-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  pointer-events: none;
+  will-change: transform, border-radius;
+}
+.theme-curtain[data-phase="in"] {
+  animation: theme-curtain-in 260ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+.theme-curtain[data-phase="out"] {
+  animation: theme-curtain-out 460ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+@keyframes theme-curtain-in {
+  0% { transform: translateY(-100%); border-radius: 0 0 50% 50% / 0 0 min(140px, 16dvh) min(140px, 16dvh); }
+  100% { transform: translateY(0); border-radius: 0; }
+}
+@keyframes theme-curtain-out {
+  0% { transform: translateY(0); border-radius: 0; }
+  100% { transform: translateY(100%); border-radius: 50% 50% 0 0 / min(160px, 18dvh) min(160px, 18dvh) 0 0; }
 }
