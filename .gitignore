@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +40,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+data/sync-report.json
+
+# Cloudflare: carpeta local de wrangler y variables locales (pueden tener secretos)
+/.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Respaldos o exportes locales que podrían traer datos privados
+*.local.json
+
+# Archivos de herramientas del editor / asistentes, solo locales
+AGENTS.md
+CLAUDE.md
+.claude/
