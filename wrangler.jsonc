@@ -1,0 +1,16 @@
+// Configuración de Cloudflare para servir el sitio estático (carpeta out/ que genera `npm run build`).
+// No hay servidor: Cloudflare solo entrega archivos ya hechos. No pongas secretos aquí: este archivo se sube a git.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Nombre del proyecto en Cloudflare (también da el subdominio *.workers.dev).
+  "name": "promociones-perronas",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // Carpeta que se publica.
+    "directory": "./out",
+    // Si la ruta no existe, muestra out/404.html con código 404.
+    "not_found_handling": "404-page",
+    // /categoria/gamer sirve categoria/gamer.html sin redirecciones raras.
+    "html_handling": "auto-trailing-slash"
+  }
+}
