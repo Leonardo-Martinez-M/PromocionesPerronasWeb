@@ -1,0 +1,26 @@
+# Triggers a daily Cloudflare build so Notion catalog changes (prices, photos, new products) go live.
+# The deploy hook URL is stored as a GitHub repository secret, never in source code.
+name: Daily rebuild
+
+on:
+  schedule:
+    # 12:00 UTC = 6:00 a.m. Mexico City time.
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+# This workflow needs no repository contents permissions.
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare deploy hook
+        env:
+          DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "Missing CLOUDFLARE_DEPLOY_HOOK secret (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST "$DEPLOY_HOOK"
