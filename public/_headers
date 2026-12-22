@@ -22,5 +22,14 @@
 # Las imágenes para compartir se generan sin extensión: se marca su tipo para WhatsApp, Facebook, etc.
 /opengraph-image
   Content-Type: image/png
+/ayuda/opengraph-image
+  Content-Type: image/png
+/favoritos/opengraph-image
+  Content-Type: image/png
+/contacto/opengraph-image
+  Content-Type: image/png
 /categoria/*/opengraph-image
   Content-Type: image/png
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
