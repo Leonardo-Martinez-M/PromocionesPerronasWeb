@@ -45,7 +45,9 @@ export const metadata: Metadata = {
       { url: "/favicon.svg", type: "image/svg+xml" },
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    other: [{ rel: "mask-icon", url: "/favicon.svg", color: "#4CC3F7" }],
   },
+  formatDetection: { telephone: false },
   openGraph: {
     type: "website",
     locale: "es_MX",
@@ -68,14 +70,41 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const categoryNames = Object.fromEntries((await getCategoriesWithProducts(0)).map((cat) => [cat.slug, cat.name]));
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        name: siteConfig.name,
+        url: siteConfig.url,
+        logo: `${siteConfig.url}/icon-512x512.png`,
+        sameAs: [
+          siteConfig.links.whatsappChannel,
+          siteConfig.links.tiktok,
+          siteConfig.links.instagram,
+          siteConfig.links.facebook,
+        ],
+      },
+      {
+        "@type": "WebSite",
+        name: siteConfig.name,
+        url: siteConfig.url,
+        inLanguage: "es-MX",
+        description,
+      },
+    ],
+  };
+
   return (
     <html
       lang="es-MX"
+      data-scroll-behavior="smooth"
       className={`${plusJakarta.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript + splashScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </head>
       <body className="min-h-dvh">
         <Splash />

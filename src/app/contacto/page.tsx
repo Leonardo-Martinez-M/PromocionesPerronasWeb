@@ -10,6 +10,11 @@ export const metadata: Metadata = {
   title: "Contacto",
   description: "Escríbenos por redes o correo para dudas, sugerencias de productos o derechos ARCO.",
   alternates: { canonical: "/contacto" },
+  openGraph: {
+    url: "/contacto",
+    title: "Contacto",
+    description: "Canal de WhatsApp, TikTok, Instagram, Facebook y atención de solicitudes de privacidad.",
+  },
 };
 
 export default function ContactPage() {
