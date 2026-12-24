@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { CategorySlug, CategoryWithProducts, Product } from "@/features/catalog/types";
 import { CategoryIcon } from "@/features/categories/CategoryIcon";
 import { ProductCard } from "@/features/products/ProductCard";
+import { openProductSheet } from "@/features/product-sheet/openProductSheet";
 import { isViral } from "@/shared/lib/formatPrice";
 import { matchesSearchQuery, normalizeSearchText } from "@/shared/lib/searchMatch";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
@@ -61,6 +62,29 @@ export function CatalogExplorer({ categories }: CatalogExplorerProps) {
     }
     return items;
   }, [categories]);
+
+  useEffect(() => {
+    const qParam = new URLSearchParams(window.location.search).get("q")?.trim();
+    if (!qParam) return;
+
+    const frame = requestAnimationFrame(() => {
+      setQuery(qParam);
+      setShowAll(false);
+
+      const normParam = normalizeSearchText(qParam);
+      const exactProduct = allProducts.find(
+        (product) => normalizeSearchText(product.searchCode) === normParam,
+      );
+      if (exactProduct) {
+        openProductSheet(exactProduct);
+        return;
+      }
+
+      document.getElementById("ofertas")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [allProducts]);
 
   const categoryNameBySlug = useMemo(() => {
     const map = new Map<CategorySlug, string>();
