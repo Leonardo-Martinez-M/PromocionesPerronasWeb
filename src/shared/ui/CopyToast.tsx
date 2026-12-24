@@ -13,6 +13,7 @@ import {
 
 interface CopiedPayload {
   code: string;
+  message?: string;
   id: number;
 }
 
@@ -35,7 +36,7 @@ export function CopyToast() {
       if (!code) return;
 
       counterRef.current += 1;
-      setToast({ code, id: counterRef.current });
+      setToast({ code, message: detail?.message, id: counterRef.current });
       clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => setToast(null), COPY_FEEDBACK_DURATION_MS);
     };
@@ -104,7 +105,7 @@ export function CopyToast() {
                 {toast.code}
               </span>
               <span className="truncate text-[12px] font-semibold text-white/90 dark:text-[#111]/85 sm:text-[13px]">
-                {siteContent.products.codeCopiedToast}
+                {toast.message ?? siteContent.products.codeCopiedToast}
               </span>
               {!reduceMotion && (
                 <motion.span

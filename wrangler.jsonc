@@ -3,7 +3,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   // Nombre del proyecto en Cloudflare (también da el subdominio *.workers.dev).
-  "name": "promociones-perronas",
+  "name": "promocionesperronasweb",
   "compatibility_date": "2026-12-01",
   "assets": {
     // Carpeta que se publica.

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
-import { Check, Copy, X } from "lucide-react";
+import { Check, Copy, Share2, X } from "lucide-react";
 import { siteContent } from "@/content/es";
 import type { CategorySlug, Product } from "@/features/catalog/types";
 import { CategoryIcon } from "@/features/categories/CategoryIcon";
@@ -33,8 +33,10 @@ export function ProductSheet({ categoryNames, tiktokProfileUrl }: ProductSheetPr
   const sourceId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const shareTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [product, setProduct] = useState<Product | null>(null);
   const [copied, setCopied] = useState(false);
+  const [shared, setShared] = useState(false);
   const { products: copy } = siteContent;
 
   useEffect(() => {
@@ -64,6 +66,7 @@ export function ProductSheet({ categoryNames, tiktokProfileUrl }: ProductSheetPr
     return () => {
       window.removeEventListener(COPY_CODE_EVENT, onCopied);
       clearTimeout(timerRef.current);
+      clearTimeout(shareTimerRef.current);
     };
   }, [sourceId]);
 
@@ -82,6 +85,32 @@ export function ProductSheet({ categoryNames, tiktokProfileUrl }: ProductSheetPr
       dispatchCodeCopied(product.searchCode, sourceId);
     } catch {
       window.prompt("Copia este código:", product.searchCode);
+    }
+  }
+
+  async function shareProduct() {
+    if (!product) return;
+    const url = `${window.location.origin}/?q=${encodeURIComponent(product.searchCode)}`;
+    const priceText = product.price !== null ? ` a ${formatPrice(product.price)}` : "";
+    const text = `${product.name}${priceText} · Código: ${product.searchCode}`;
+
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: product.name, text, url });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(url);
+      dispatchCodeCopied(product.searchCode, `${sourceId}-share`, copy.linkCopiedToast);
+      clearTimeout(shareTimerRef.current);
+      setShared(true);
+      shareTimerRef.current = setTimeout(() => setShared(false), COPY_FEEDBACK_DURATION_MS);
+    } catch {
+      window.prompt("Copia este enlace:", url);
     }
   }
 
@@ -133,12 +162,25 @@ export function ProductSheet({ categoryNames, tiktokProfileUrl }: ProductSheetPr
               />
             )}
 
-            {/* Abajo izquierda: corazón de favoritos */}
+            {/* Abajo izquierda: corazón de favoritos; abajo derecha: compartir */}
             <FavoriteButton
               productId={product.id}
               productName={product.name}
               className="absolute bottom-3 left-3 z-10"
             />
+            <button
+              type="button"
+              onClick={shareProduct}
+              aria-label={shared ? copy.linkCopiedToast : `Compartir ${product.name}`}
+              title="Compartir oferta"
+              className="fx-pop absolute bottom-3 right-3 z-10 grid size-9 cursor-pointer place-items-center rounded-full bg-glass/95 text-ink ring-1 ring-line transition-colors hover:bg-ink hover:text-paper"
+            >
+              {shared ? (
+                <Check className="size-4" strokeWidth={2.4} aria-hidden="true" />
+              ) : (
+                <Share2 className="size-4" strokeWidth={2.2} aria-hidden="true" />
+              )}
+            </button>
           </div>
 
           {/* Información y acciones (todo centrado con jerarquía clara) */}

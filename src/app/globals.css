@@ -120,6 +120,10 @@ input[type="search"]::-webkit-search-cancel-button,
 input[type="search"]::-webkit-search-decoration { appearance: none; }
 
 @layer base {
+  :root {
+    color-scheme: only light;
+  }
+
   html {
     scroll-behavior: smooth;
     @apply motion-reduce:scroll-auto;
@@ -140,7 +144,7 @@ input[type="search"]::-webkit-search-decoration { appearance: none; }
 
 /* Modo oscuro: negro puro, donde el logo se ve como sticker. */
 .dark {
-  color-scheme: dark;
+  color-scheme: only dark;
   --color-paper: #000000;
   --color-paper-alt: #0F1115;
   --color-surface: #0F1115;

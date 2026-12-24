@@ -19,6 +19,7 @@ export const siteContent = {
     savings: (amount: string) => `Ahorras ${amount}`,
     watchOnTikTok: "Ver en TikTok",
     codeCopiedToast: "Código copiado · Pégalo en Mercado Libre",
+    linkCopiedToast: "Enlace copiado · Compártelo donde quieras",
   },
   howToBuy: {
     title: "Así de fácil compras nuestras recomendaciones",
