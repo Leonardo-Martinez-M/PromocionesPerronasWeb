@@ -40,6 +40,7 @@ export function CategorySection({ category, showSeeAll = true, groupBySubcategor
               <h1 id={`${category.slug}-title`} className="display mt-3.5 text-[clamp(2.25rem,5.2vw,3.75rem)] text-white drop-shadow-[0_2px_12px_rgb(0_0_0/0.6)]">
                 {category.name}
               </h1>
+              <p className="mt-3 max-w-[52ch] text-[13px] text-white drop-shadow-[0_1px_6px_rgb(0_0_0/0.7)]">{siteContent.products.affiliateNotice}</p>
 
               <ul className="mt-5 flex flex-wrap items-center justify-center gap-2">
                 {category.subcategories.map((subcategory) => {

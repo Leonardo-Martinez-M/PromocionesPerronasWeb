@@ -70,7 +70,7 @@ export function InView({ children, delay = 0, className = "", as = "div" }: InVi
         transitionDelay: visible && delay > 0 ? `${delay}s` : undefined,
         transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className={`transition-[opacity,transform] duration-500 will-change-[opacity,transform] motion-reduce:transition-none ${
+      className={`transition-[opacity,transform] duration-300 will-change-[opacity,transform] motion-reduce:transition-none ${
         visible ? "translate-y-0 scale-100 opacity-100" : "translate-y-5 scale-[0.985] opacity-0"
       } ${className}`}
     >

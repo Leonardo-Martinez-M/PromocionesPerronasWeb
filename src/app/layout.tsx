@@ -21,9 +21,9 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const title = `${siteConfig.name} | Ofertas y recomendaciones calidad-precio todos los días`;
+const title = `${siteConfig.name} | Ofertas y recomendaciones calidad-precio en Mercado Libre`;
 const description =
-  "Selección diaria de ofertas y recomendaciones calidad-precio en tecnología, hogar, moda, belleza, mascotas y más. Enlaces directos y códigos para comprar fácil y seguro.";
+  "Selección de ofertas y recomendaciones calidad-precio en tecnología, hogar, moda, belleza, mascotas y más. Enlaces directos y códigos para comprar fácil y seguro.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     "ofertas México",
     "promociones perronas",
     "recomendaciones calidad-precio",
-    "descuentos diarios",
+    "descuentos Mercado Libre",
     "ofertas Mercado Libre",
     "recomendaciones TikTok",
   ],
@@ -112,7 +112,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
-        <ConsentBanner />
+        {siteConfig.gaId && <ConsentBanner />}
         <CopyToast />
         <BottomNav />
         <ProductSheet categoryNames={categoryNames} tiktokProfileUrl={siteConfig.links.tiktok} />

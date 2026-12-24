@@ -10,7 +10,7 @@ export async function GET() {
   const lines = [
     `# ${siteConfig.name}`,
     "",
-    `> Curaduría diaria de ofertas y recomendaciones calidad-precio en Mercado Libre México (${totalProducts} productos activos).`,
+    `> Selección de ofertas y recomendaciones calidad-precio en Mercado Libre México (${totalProducts} productos activos).`,
     "",
     "## Cómo funciona",
     "- No vendemos directamente: enlazamos a publicaciones de Mercado Libre mediante enlaces de afiliado y códigos de búsqueda.",

@@ -186,7 +186,7 @@ export function HelpHub() {
       <section className="mx-auto max-w-[1240px] px-4 py-6 sm:px-8">
         <h2 className="display text-[clamp(1.7rem,3.5vw,2.4rem)]">Información legal y privacidad</h2>
         <p className="mt-2 text-[14px] text-mute">
-          Toca cualquier apartado para leer el detalle completo o ajustar tus preferencias de cookies.
+          Toca cualquier apartado para leer el detalle completo.
         </p>
 
         <div className="mt-6 flex flex-col gap-3">

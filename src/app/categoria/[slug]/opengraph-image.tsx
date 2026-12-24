@@ -24,6 +24,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     title: category?.name ?? "Ofertas",
     subtitle: category
       ? `${category.totalProducts} ofertas y recomendaciones calidad-precio seleccionadas.`
-      : "Ofertas y recomendaciones calidad-precio todos los días.",
+      : "Ofertas y recomendaciones calidad-precio en Mercado Libre.",
   });
 }
