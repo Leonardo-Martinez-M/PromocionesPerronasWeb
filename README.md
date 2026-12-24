@@ -73,8 +73,11 @@ npm run lint                                  # Verificación ESLint
 npm run build                                 # Compilación estática en out/
 npm run preview                               # Compila y sirve out/ localmente con Wrangler
 npm run deploy                                # Compila y despliega a Cloudflare
-npm run sync:ml                               # Prueba de sincronización con Mercado Libre (no escribe)
-node scripts/sync-from-mercadolibre.mjs --write # Guarda fotos y precios actualizados en Notion
+npm run sync:ml                               # Revisa productos y crea data/por-corregir.csv (no escribe en Notion)
+npm run sync:ml -- --write                    # Además guarda fotos y precios actualizados en Notion
+npm run buscar -- gamer                       # Abre ofertas y más vendidos (sin categoría: también cupones)
+npm run agregar                               # Revisa los productos anotados en data/nuevos.txt (no escribe)
+npm run agregar -- --write                    # Los crea en Notion sin marcar Activo
 node scripts/import-catalog.mjs               # Regenera data/catalog.json desde data/*.csv
 node scripts/prepare-brand-images.mjs         # Regenera favicons e iconos desde assets/brand
 ```
