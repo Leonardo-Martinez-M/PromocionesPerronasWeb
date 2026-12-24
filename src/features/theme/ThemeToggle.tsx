@@ -24,7 +24,12 @@ export function ThemeToggle({ variant = "chip" }: { variant?: "chip" | "ghost" }
   const busyRef = useRef(false);
 
   function applyTheme(next: boolean) {
-    document.documentElement.classList.toggle("dark", next);
+    const root = document.documentElement;
+    root.classList.toggle("dark", next);
+    root.style.colorScheme = next ? "only dark" : "only light";
+    document
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((meta) => meta.setAttribute("content", next ? "#000000" : "#FAF9F6"));
     try {
       localStorage.setItem(THEME_KEY, next ? "dark" : "light");
     } catch {}

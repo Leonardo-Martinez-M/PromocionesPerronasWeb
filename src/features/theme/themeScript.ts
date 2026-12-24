@@ -1,8 +1,7 @@
 export const THEME_KEY = "promociones_tema";
 
 /**
- * Se ejecuta en <head> antes de pintar: blanco puro por defecto,
- * y solo activa oscuro si el usuario lo guardó explícitamente.
- * Vive fuera del componente cliente para que el layout (servidor) reciba el texto real.
+ * Se ejecuta en <head> antes de pintar: fuerza color-scheme explícito ("only light" / "only dark")
+ * para evitar que navegadores móviles como Brave o Chrome Android inviertan colores en modo claro.
  */
-export const themeScript = `try{if(localStorage.getItem("${THEME_KEY}")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
+export const themeScript = `try{var d=document.documentElement,dark=localStorage.getItem("${THEME_KEY}")==="dark";d.classList.toggle("dark",dark);d.style.colorScheme=dark?"only dark":"only light"}catch(e){}`;
