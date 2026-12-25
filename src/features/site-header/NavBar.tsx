@@ -128,13 +128,13 @@ export function NavBar({ siteName, whatsappUrl }: NavBarProps) {
               transition={{ duration: 0.5 }}
               className="grid size-11 shrink-0 place-items-center"
             >
-              <Image src="/brand/pinguino.svg" alt="" width={44} height={44} priority className="size-11 dark:hidden" />
-              <Image src="/brand/pinguino-dark.svg" alt="" width={44} height={44} priority className="hidden size-11 dark:block" />
+              <Image src="/brand/pinguino.svg" alt="Promociones Perronas" width={44} height={44} priority className="size-11 dark:hidden" />
+              <Image src="/brand/pinguino-dark.svg" alt="Promociones Perronas" width={44} height={44} priority className="hidden size-11 dark:block" />
             </motion.span>
             <span className={`grid overflow-hidden ${isCategoryPage ? "max-sm:hidden" : ""}`} style={revealStyle(!scrolled)} aria-hidden={scrolled}>
               <span className="min-w-0">
-                <Image src="/brand/wordmark.svg" alt="" width={110} height={42} className="ml-2 h-[42px] w-auto max-w-none dark:hidden" />
-                <Image src="/brand/wordmark-dark.svg" alt="" width={110} height={42} className="ml-2 hidden h-[42px] w-auto max-w-none dark:block" />
+                <Image src="/brand/wordmark.svg" alt="Logo Promociones Perronas" width={110} height={42} className="ml-2 h-[42px] w-auto max-w-none dark:hidden" />
+                <Image src="/brand/wordmark-dark.svg" alt="Logo Promociones Perronas" width={110} height={42} className="ml-2 hidden h-[42px] w-auto max-w-none dark:block" />
               </span>
             </span>
           </Link>

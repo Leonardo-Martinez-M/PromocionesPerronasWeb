@@ -65,11 +65,11 @@ export function PenguinBuddy({ tone = "auto" }: { tone?: "auto" | "dark" }) {
       <motion.span animate={body} style={{ originY: 1 }} className="block">
         <span className="block origin-bottom motion-safe:animate-[buddy-sway_3.2s_ease-in-out_infinite]">
           {onDark ? (
-            <Image src="/brand/pinguino-dark.svg" alt="" width={150} height={150} className="size-[130px] md:size-[150px]" />
+            <Image src="/brand/pinguino-dark.svg" alt="Mascota de Promociones Perronas" width={150} height={150} className="size-[130px] md:size-[150px]" />
           ) : (
             <>
-              <Image src="/brand/pinguino.svg" alt="" width={150} height={150} className="size-[130px] dark:hidden md:size-[150px]" />
-              <Image src="/brand/pinguino-dark.svg" alt="" width={150} height={150} className="hidden size-[130px] dark:block md:size-[150px]" />
+              <Image src="/brand/pinguino.svg" alt="Mascota de Promociones Perronas" width={150} height={150} className="size-[130px] dark:hidden md:size-[150px]" />
+              <Image src="/brand/pinguino-dark.svg" alt="Mascota de Promociones Perronas" width={150} height={150} className="hidden size-[130px] dark:block md:size-[150px]" />
             </>
           )}
         </span>
