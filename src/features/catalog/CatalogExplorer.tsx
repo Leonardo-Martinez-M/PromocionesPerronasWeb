@@ -6,6 +6,7 @@ import { Check, ChevronDown, Flame, Search, SlidersHorizontal, Tag, TrendingUp, 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { CategorySlug, CategoryWithProducts, Product } from "@/features/catalog/types";
 import { CategoryIcon } from "@/features/categories/CategoryIcon";
+import { siteContent } from "@/content/es";
 import { ProductCard } from "@/features/products/ProductCard";
 import { openProductSheet } from "@/features/product-sheet/openProductSheet";
 import { isViral } from "@/shared/lib/formatPrice";
@@ -222,6 +223,7 @@ export function CatalogExplorer({ categories }: CatalogExplorerProps) {
               <p className="mt-1.5 text-[14px] text-mute">
                 Busca por producto o código, o filtra por categoría.
               </p>
+              <p className="mt-1 text-[12px] text-mute">{siteContent.products.affiliateNotice}</p>
             </div>
 
             <div className="flex items-center gap-2">

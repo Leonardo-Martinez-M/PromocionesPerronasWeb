@@ -4,11 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/limpiar-cache.mjs",
     "build": "next build",
     "lint": "eslint",
     "sync:ml": "node scripts/sync-from-mercadolibre.mjs",
-    "deploy": "next build && wrangler deploy",
-    "preview": "next build && wrangler dev"
+    "buscar": "node scripts/buscar-ofertas.mjs",
+    "agregar": "node scripts/agregar-productos.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "preview": "npm run build && wrangler dev"
   },
   "dependencies": {
     "lucide-react": "^1.88.0",

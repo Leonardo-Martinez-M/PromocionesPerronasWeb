@@ -41,6 +41,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 data/sync-report.json
+data/por-corregir.csv
+data/nuevos.txt
 
 # Cloudflare: carpeta local de wrangler y variables locales (pueden tener secretos)
 /.wrangler/
@@ -54,3 +56,4 @@ data/sync-report.json
 AGENTS.md
 CLAUDE.md
 .claude/
+data/respaldo-videos.json

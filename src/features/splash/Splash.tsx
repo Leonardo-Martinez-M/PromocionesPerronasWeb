@@ -4,56 +4,38 @@ import { useEffect, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { SPLASH_KEY } from "./splashScript";
 
-const MIN_MS = 1500;
-const MAX_MS = 3500;
-const EXIT_MS = 920;
+/** Un poco más que la animación de .splash en globals.css. */
+const REMOVE_AFTER_MS = 1000;
 
 const WORDS = ["Promociones", "perronas"];
 
 /**
- * Pantalla de bienvenida la primera vez que entras al sitio en la sesión: el pingüino salta,
- * el nombre sube letra por letra y, cuando la página terminó de cargar, todo se levanta como cortina.
- * Va en el HTML desde el servidor, así cubre la carga desde el primer cuadro.
+ * Bienvenida breve la primera vez que entras al sitio en la sesión. Va en el HTML desde el servidor y
+ * CSS la retira sola, así no retrasa la oferta aunque el JavaScript tarde en cargar.
  */
 export function Splash() {
-  const [phase, setPhase] = useState<"show" | "leave" | "gone">("show");
+  const [gone, setGone] = useState(false);
 
   useEffect(() => {
-    if (document.documentElement.classList.contains("splash-off")) return;
-    let cancelled = false;
-    const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
-    const loaded =
-      document.readyState === "complete"
-        ? Promise.resolve()
-        : new Promise<void>((resolve) => window.addEventListener("load", () => resolve(), { once: true }));
-
-    Promise.race([Promise.all([wait(MIN_MS), loaded, document.fonts.ready]), wait(MAX_MS)]).then(() => {
-      if (cancelled) return;
-      try {
-        sessionStorage.setItem(SPLASH_KEY, "1");
-      } catch {
-        // Sin almacenamiento: se mostrará de nuevo en la siguiente carga, no pasa nada.
-      }
-      setPhase("leave");
-      setTimeout(() => !cancelled && setPhase("gone"), EXIT_MS);
-    });
-
-    return () => {
-      cancelled = true;
-    };
+    try {
+      sessionStorage.setItem(SPLASH_KEY, "1");
+    } catch {
+      // Sin almacenamiento: se mostrará de nuevo en la siguiente carga, no pasa nada.
+    }
+    const timer = setTimeout(() => setGone(true), REMOVE_AFTER_MS);
+    return () => clearTimeout(timer);
   }, []);
 
-  if (phase === "gone") return null;
+  if (gone) return null;
 
   let index = 0;
   return (
     <div
       id="splash"
-      data-phase={phase}
       aria-hidden="true"
       className="splash fixed inset-0 z-[100] grid h-dvh place-items-center overflow-hidden bg-sky px-4 py-6 text-[#111]"
     >
-      <div className="splash-inner flex max-w-full flex-col items-center">
+      <div className="flex max-w-full flex-col items-center">
         <div className="relative grid place-items-center">
           <span className="splash-ring absolute size-[108px] rounded-full ring-[3px] ring-white/70 sm:size-[132px] md:size-[148px] [@media(max-height:520px)]:size-[92px]" />
           <Image

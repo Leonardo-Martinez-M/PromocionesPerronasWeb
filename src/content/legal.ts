@@ -16,6 +16,10 @@ export interface LegalDocument {
 export const LEGAL_UPDATED = process.env.LEGAL_UPDATED_DATE || "Diciembre 2026";
 const UPDATED = LEGAL_UPDATED;
 
+/** Los textos solo hablan de analítica cuando Google Analytics está configurado. */
+export const ANALYTICS_ENABLED = Boolean(process.env.NEXT_PUBLIC_GA_ID);
+const ifAnalytics = <T>(...items: T[]): T[] => (ANALYTICS_ENABLED ? items : []);
+
 export const privacyNotice: LegalDocument = {
   title: "Aviso de privacidad",
   description: "Qué datos trata Promociones Perronas, para qué y cómo ejercer tus derechos ARCO.",
@@ -33,27 +37,34 @@ export const privacyNotice: LegalDocument = {
       heading: "Datos que tratamos",
       paragraphs: [
         "No te pedimos nombre, correo, teléfono ni datos de pago: el sitio no tiene formularios ni cuentas. Las compras se hacen directamente en Mercado Libre.",
-        "Solo si aceptas la analítica, Google Analytics registra de forma agregada cómo se usa el sitio: páginas visitadas, tipo de dispositivo, ciudad aproximada y clics en los botones de productos. Google Analytics 4 no guarda direcciones IP.",
+        "Si nos escribes, usamos tu correo o usuario y lo que nos cuentes solo para responderte. No tratamos datos sensibles.",
+        "Al visitar el sitio, Cloudflare, que lo aloja, procesa datos técnicos como tu dirección IP para mostrarlo y protegerlo.",
+        ...ifAnalytics("Solo si aceptas la analítica, Google Analytics registra de forma agregada cómo se usa el sitio: páginas visitadas, tipo de dispositivo, ciudad aproximada y clics en los botones de productos. Google Analytics 4 no guarda direcciones IP."),
       ],
     },
     {
       heading: "Lo que se queda en tu navegador",
       paragraphs: [
-        "Tus favoritos, el modo claro u oscuro y tu elección sobre la analítica se guardan solo en tu dispositivo para que el sitio los recuerde. No nos llegan a nosotros y puedes borrarlos limpiando los datos del navegador.",
+        ANALYTICS_ENABLED
+          ? "Tus favoritos, el modo claro u oscuro y tu elección sobre la analítica se guardan solo en tu dispositivo."
+          : "Tus favoritos y el modo claro u oscuro se guardan solo en tu dispositivo.",
+        "No nos llegan a nosotros y puedes borrarlos limpiando los datos del navegador.",
       ],
     },
     {
-      heading: "Para qué usamos la analítica",
+      heading: "Para qué los usamos",
       list: [
-        "Saber qué productos y categorías interesan más para recomendar mejor.",
-        "Detectar errores y mejorar la velocidad del sitio.",
+        "Necesario: responder tus mensajes, mostrar el sitio y protegerlo.",
+        ...ifAnalytics("Solo con tu consentimiento: saber qué productos y categorías interesan más y mejorar el sitio."),
       ],
       paragraphs: ["No vendemos ni rentamos datos, no hacemos remarketing y no usamos píxeles publicitarios."],
     },
     {
       heading: "Quién más los procesa",
       paragraphs: [
-        "Google LLC procesa los datos de analítica por cuenta nuestra, como encargado. No compartimos datos con nadie más.",
+        ANALYTICS_ENABLED
+          ? "Cloudflare aloja el sitio y Google LLC procesa los datos de analítica. No compartimos datos con nadie más."
+          : "Cloudflare aloja el sitio. No compartimos datos con nadie más.",
         "Cuando das clic en un producto o en una red social sales de este sitio: Mercado Libre, WhatsApp, TikTok, Instagram y Facebook aplican sus propios avisos de privacidad.",
       ],
     },
@@ -61,7 +72,8 @@ export const privacyNotice: LegalDocument = {
       heading: "Derechos ARCO y revocación",
       paragraphs: [
         "Puedes acceder, rectificar, cancelar u oponerte al tratamiento de tus datos, o revocar tu consentimiento. Escríbenos desde la página de Contacto con el asunto “Derechos ARCO” y te respondemos en un máximo de 20 días hábiles.",
-        "Para dejar de enviar datos de analítica al instante, desactívala en Preferencias de privacidad.",
+        "Para limitar el uso de tus datos, también puedes pedirnos que borremos tus mensajes.",
+        ...ifAnalytics("Para dejar de enviar datos de analítica al instante, desactívala en Preferencias de privacidad."),
       ],
     },
     {
@@ -104,7 +116,7 @@ export const terms: LegalDocument = {
     {
       heading: "Recomendaciones",
       paragraphs: [
-        "Las recomendaciones son opiniones basadas en nuestra investigación y en lo que comenta la comunidad en TikTok. La etiqueta “Viral en TikTok” indica que el video del producto tuvo muchas vistas, no que sea mejor que otros. Revisa la ficha y las opiniones del producto antes de comprar.",
+        "Las recomendaciones son opiniones nuestras y pueden incluir enlaces de afiliado. La etiqueta “Viral en TikTok” indica que el video del producto tuvo muchas vistas, no que sea mejor que otros. Revisa la ficha y las opiniones del producto antes de comprar.",
       ],
     },
     {
@@ -139,7 +151,9 @@ export const cookiesPolicy: LegalDocument = {
   description: "Qué guarda Promociones Perronas en tu navegador y para qué.",
   updated: UPDATED,
   intro:
-    "Usamos lo mínimo. La analítica solo se activa si la aceptas, y puedes cambiar tu elección cuando quieras en Preferencias de privacidad.",
+    ANALYTICS_ENABLED
+      ? "Usamos lo mínimo. La analítica solo se activa si la aceptas, y puedes cambiar tu elección cuando quieras en Preferencias de privacidad."
+      : "Usamos lo mínimo: no hay cookies de analítica ni de publicidad.",
   sections: [
     {
       heading: "Necesarias (siempre activas)",
@@ -147,23 +161,24 @@ export const cookiesPolicy: LegalDocument = {
         "No son cookies sino almacenamiento local del navegador: se quedan en tu dispositivo y no se envían a ningún servidor.",
       ],
       list: [
-        "promociones_consent: recuerda si aceptaste o rechazaste la analítica.",
+        ...ifAnalytics("promociones_consent: recuerda si aceptaste o rechazaste la analítica."),
         "promociones_favoritos: los productos que guardaste con el corazón.",
         "promociones_tema: si prefieres el modo claro u oscuro.",
         "promociones_bienvenida: evita repetir la pantalla de bienvenida; se borra al cerrar la pestaña.",
       ],
     },
-    {
+    ...ifAnalytics<LegalSection>({
       heading: "Analítica (opcional)",
       list: [
         "_ga y _ga_<ID> (cookies de Google Analytics 4): cuentan visitas y clics de forma agregada. Duran hasta 2 años.",
       ],
       paragraphs: ["Sin seguimiento entre sitios, sin remarketing y sin píxeles de publicidad."],
-    },
+    }),
     {
       heading: "Cómo borrarlas",
       paragraphs: [
-        "Desactiva la analítica en Preferencias de privacidad y, si quieres borrar todo, limpia los datos del sitio desde la configuración de tu navegador.",
+        ...ifAnalytics("Para detener la analítica, desactívala en Preferencias de privacidad."),
+        "Para borrar todo, limpia los datos del sitio desde la configuración de tu navegador.",
       ],
     },
     {
@@ -180,14 +195,14 @@ export const about: LegalDocument = {
   description: "Cómo elige Promociones Perronas los productos que recomienda.",
   updated: UPDATED,
   intro:
-    "Promociones Perronas nació en TikTok para encontrar en Mercado Libre lo que sí vale la pena: buen precio, buenas opiniones y cosas que de verdad se usan.",
+    "Promociones Perronas nació en TikTok para encontrar en Mercado Libre lo que sí vale la pena: buen precio y cosas que de verdad se usan.",
   sections: [
     {
       heading: "Cómo elegimos",
       list: [
-        "Revisamos opiniones reales, calificación del vendedor y que tenga envío confiable.",
-        "Comparamos el precio contra su historial para no recomendar descuentos inflados.",
-        "Nos quedamos con lo que la comunidad pregunta y comenta en los videos.",
+        "Buscamos productos útiles con buena relación calidad-precio.",
+        "Mostramos el descuento que publica Mercado Libre y la fecha en que revisamos el precio.",
+        "Tomamos en cuenta lo que la comunidad pregunta y comenta en los videos.",
       ],
     },
     {

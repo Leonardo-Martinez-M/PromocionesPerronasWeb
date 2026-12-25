@@ -77,7 +77,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <a
             href={product.affiliateUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="sponsored noopener noreferrer"
             data-event="ver_en_mercado_libre"
             data-product={product.id}
             data-category={product.categorySlug}

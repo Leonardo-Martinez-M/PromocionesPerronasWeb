@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
+import { siteContent } from "@/content/es";
 import type { CategoryWithProducts } from "@/features/catalog/types";
 import { formatCheckedDate } from "@/shared/lib/formatPrice";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
@@ -33,7 +34,7 @@ export function Hero({ categories }: { categories: CategoryWithProducts[] }) {
               {totalProducts} productos
               {lastCheckLabel && (
                 <>
-                  , precios revisados <span className="whitespace-nowrap">el {lastCheckLabel}</span>
+                  , última revisión de precios: <span className="whitespace-nowrap">{lastCheckLabel}</span>
                 </>
               )}
             </span>
@@ -44,8 +45,9 @@ export function Hero({ categories }: { categories: CategoryWithProducts[] }) {
           </h1>
 
           <p className="relative mt-5 max-w-[32ch] text-[16px] leading-relaxed text-white/70 sm:text-[17px]">
-            Lo que recomendamos en TikTok, con su precio de hoy y el código para encontrarlo rápido.
+            Lo que recomendamos en TikTok, con su precio y el código para encontrarlo rápido.
           </p>
+          <p className="relative mt-3 max-w-[42ch] text-[13px] leading-relaxed text-white/70">{siteContent.products.affiliateNotice}</p>
 
           <div className="relative z-10 mt-8 flex flex-wrap gap-2.5">
             <Link

@@ -198,17 +198,32 @@ input[type="search"]::-webkit-search-decoration { appearance: none; }
 
 /* Entrada ligada al scroll gestionada en React por <InView> (motion/react). */
 
-/* Hoja de detalle: fondo y entrada suaves */
+/* Hoja de detalle: la ficha y su fondo entran y salen juntos */
+dialog.sheet,
+dialog.sheet::backdrop {
+  opacity: 0;
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+}
+dialog.sheet { transform: translateY(16px) scale(0.98); }
 dialog.sheet::backdrop {
   background: rgb(0 0 0 / 0.5);
   backdrop-filter: blur(4px);
 }
-@media (prefers-reduced-motion: no-preference) {
-  dialog.sheet[open] { animation: sheet-in 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
+dialog.sheet[open],
+dialog.sheet[open]::backdrop {
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
-@keyframes sheet-in {
-  from { opacity: 0; transform: translateY(24px) scale(0.98); }
-  to { opacity: 1; transform: none; }
+@starting-style {
+  dialog.sheet[open],
+  dialog.sheet[open]::backdrop { opacity: 0; }
+  dialog.sheet[open] { transform: translateY(16px) scale(0.98); }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.sheet,
+  dialog.sheet::backdrop { transition: none; }
 }
 
 /* Balanceo suave de la mascota */
@@ -220,27 +235,17 @@ dialog.sheet::backdrop {
 /* ===== Pantalla de bienvenida (solo la primera vez en la sesión) ===== */
 .splash-off #splash { display: none; }
 
-.splash {
-  /* Si algo falla, se retira sola a los 4 s */
-  animation: splash-fallback-out 0.85s cubic-bezier(0.76, 0, 0.24, 1) 4.5s forwards;
-}
-.splash[data-phase="leave"] { animation: splash-curtain-out 0.85s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
-.splash[data-phase="leave"] .splash-inner { animation: splash-inner-out 0.45s cubic-bezier(0.5, 0, 0.75, 0) forwards; }
-
-.splash-penguin { animation: splash-penguin-in 0.8s var(--ease-bounce) 0.05s both, splash-bob 1.6s ease-in-out 0.9s infinite; }
-.splash-letter { display: inline-block; animation: splash-letter-in 0.6s var(--ease-bounce) both; animation-delay: calc(var(--i) * 28ms + 260ms); }
-.splash-dot { animation: splash-dot-in 0.5s var(--ease-bounce) both; animation-delay: calc(var(--i) * 28ms + 420ms); }
-.splash-fill { animation: splash-fill 1.5s var(--ease-soft) 0.3s both; }
-.splash-ring { animation: splash-ring 1.8s var(--ease-soft) 0.4s infinite; }
+/* Dura 0.85 s en total y se retira sola, sin esperar a que cargue el JavaScript */
+.splash { animation: splash-curtain-out 0.35s cubic-bezier(0.76, 0, 0.24, 1) 0.5s forwards; }
+.splash-penguin { animation: splash-penguin-in 0.4s var(--ease-soft) both; }
+.splash-letter { display: inline-block; animation: splash-letter-in 0.25s var(--ease-soft) both; animation-delay: calc(var(--i) * 8ms + 40ms); }
+.splash-dot { animation: splash-dot-in 0.25s var(--ease-soft) both; animation-delay: calc(var(--i) * 8ms + 40ms); }
+.splash-fill { animation: splash-fill 0.45s var(--ease-soft) both; }
+.splash-ring { animation: splash-ring 0.8s var(--ease-soft) both; }
 
 @keyframes splash-penguin-in {
-  0% { transform: scale(0) rotate(-25deg); }
-  60% { transform: scale(1.12) rotate(8deg); }
-  100% { transform: scale(1) rotate(0); }
-}
-@keyframes splash-bob {
-  0%, 100% { translate: 0 0; rotate: -4deg; }
-  50% { translate: 0 -8px; rotate: 4deg; }
+  from { transform: scale(0.9) rotate(-8deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
 }
 @keyframes splash-letter-in {
   from { transform: translateY(115%); }
@@ -258,24 +263,13 @@ dialog.sheet::backdrop {
   from { transform: scale(0.6); opacity: 0.7; }
   to { transform: scale(1.9); opacity: 0; }
 }
-@keyframes splash-fallback-out {
-  0% { transform: translateY(0); border-radius: 0; }
-  100% { transform: translateY(-100%); border-radius: 0 0 50% 50% / 0 0 min(160px, 18dvh) min(160px, 18dvh); visibility: hidden; }
-}
 @keyframes splash-curtain-out {
   0% { transform: translateY(0); border-radius: 0; }
   100% { transform: translateY(-100%); border-radius: 0 0 50% 50% / 0 0 min(160px, 18dvh) min(160px, 18dvh); visibility: hidden; }
 }
-@keyframes splash-inner-out {
-  0% { transform: translateY(0) scale(1); }
-  35% { transform: translateY(14px) scale(1.04, 0.94); }
-  100% { transform: translateY(-80px); opacity: 0; }
-}
 @media (prefers-reduced-motion: reduce) {
   .splash-penguin, .splash-letter, .splash-dot, .splash-fill, .splash-ring { animation: none; }
-  .splash, .splash[data-phase="leave"] { animation: splash-fade 0.3s ease forwards; animation-delay: 0s; }
-  .splash:not([data-phase="leave"]) { animation-delay: 4s; }
-  .splash[data-phase="leave"] .splash-inner { animation: none; }
+  .splash { animation: splash-fade 0.2s ease 0.5s forwards; }
 }
 @keyframes splash-fade { to { opacity: 0; visibility: hidden; } }
 

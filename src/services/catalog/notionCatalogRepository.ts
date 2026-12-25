@@ -36,7 +36,8 @@ function toProduct(page: NotionPage): Product | null {
     id: code,
     name: text(p["Nombre"]),
     categorySlug,
-    subcategorySlug: text(p["Subcategoría"]),
+    // "Tipo" es la lista desplegable; "Subcategoría" es la columna de texto anterior.
+    subcategorySlug: p["Tipo"]?.select?.name ?? text(p["Subcategoría"]),
     price: p["Precio"]?.number ?? null,
     previousPrice: p["Precio anterior"]?.number ?? null,
     discountPercent: p["Descuento %"]?.number ?? null,
