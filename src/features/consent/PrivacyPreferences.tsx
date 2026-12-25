@@ -8,11 +8,12 @@ import { saveConsent, useConsent } from "./consent";
 export function PrivacyPreferences() {
   const consent = useConsent();
   const { consent: text } = siteContent;
+  const hasAnalytics = Boolean(process.env.NEXT_PUBLIC_GA_ID);
   const granted = consent === "granted";
 
   return (
     <div className="mt-10 flex flex-col gap-3">
-      <div className="rounded-2xl bg-glass p-6 ring-1 ring-line">
+      {hasAnalytics && <div className="rounded-2xl bg-glass p-6 ring-1 ring-line">
         <div className="flex items-center justify-between gap-6">
           <div>
             <h2 className="text-xl font-bold">{text.analyticsTitle}</h2>
@@ -41,14 +42,14 @@ export function PrivacyPreferences() {
         <p className="mt-4 text-sm font-semibold" aria-live="polite">
           {consent === "granted" ? text.statusGranted : consent === "denied" ? text.statusDenied : text.statusPending}
         </p>
-      </div>
+      </div>}
 
       <div className="rounded-2xl bg-glass p-6 ring-1 ring-line">
         <div className="flex items-center justify-between gap-6">
           <div>
             <h2 className="text-xl font-bold">Necesarias</h2>
             <p className="mt-1 text-[15px] text-mute">
-              Guardan en tu navegador tus favoritos, el modo claro u oscuro y esta elección. No salen de tu dispositivo.
+              Guardan en tu navegador tus favoritos y el modo claro u oscuro{hasAnalytics ? ", además de esta elección" : ""}. No salen de tu dispositivo.
             </p>
           </div>
           <span className="shrink-0 rounded-lg bg-paper px-3 py-1.5 text-[12px] font-semibold text-mute ring-1 ring-line">Siempre activas</span>

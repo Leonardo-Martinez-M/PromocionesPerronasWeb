@@ -4,7 +4,7 @@ import { OG_SIZE, renderOgImage } from "@/features/og/renderOgImage";
 // Sitio estático: este archivo se genera una sola vez al publicar.
 export const dynamic = "force-static";
 
-export const alt = `${siteConfig.name}: ofertas y recomendaciones calidad-precio todos los días`;
+export const alt = `${siteConfig.name}: ofertas y recomendaciones calidad-precio en Mercado Libre`;
 export const size = OG_SIZE;
 export const contentType = "image/png";
 

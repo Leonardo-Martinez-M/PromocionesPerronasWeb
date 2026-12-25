@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { Check, Copy, Share2, X } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { siteContent } from "@/content/es";
 import type { CategorySlug, Product } from "@/features/catalog/types";
 import { CategoryIcon } from "@/features/categories/CategoryIcon";
@@ -37,6 +38,7 @@ export function ProductSheet({ categoryNames, tiktokProfileUrl }: ProductSheetPr
   const [product, setProduct] = useState<Product | null>(null);
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);
+  const reduceMotion = useReducedMotion();
   const { products: copy } = siteContent;
 
   useEffect(() => {
@@ -168,19 +170,33 @@ export function ProductSheet({ categoryNames, tiktokProfileUrl }: ProductSheetPr
               productName={product.name}
               className="absolute bottom-3 left-3 z-10"
             />
-            <button
+            {/* Mismo efecto que FavoriteButton: crece e inclina, se hunde y el icono rebota */}
+            <motion.button
               type="button"
               onClick={shareProduct}
               aria-label={shared ? copy.linkCopiedToast : `Compartir ${product.name}`}
               title="Compartir oferta"
-              className="fx-pop absolute bottom-3 right-3 z-10 grid size-9 cursor-pointer place-items-center rounded-full bg-glass/95 text-ink ring-1 ring-line transition-colors hover:bg-ink hover:text-paper"
+              whileHover={reduceMotion ? undefined : { scale: 1.1, rotate: -8 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.8 }}
+              transition={{ type: "spring", stiffness: 520, damping: 14 }}
+              className={`absolute bottom-3 right-3 z-10 grid size-9 cursor-pointer place-items-center rounded-full transition-colors ${
+                shared ? "bg-sky text-[#111]" : "bg-glass/95 text-ink ring-1 ring-line hover:bg-ink hover:text-paper"
+              }`}
             >
-              {shared ? (
-                <Check className="size-4" strokeWidth={2.4} aria-hidden="true" />
-              ) : (
-                <Share2 className="size-4" strokeWidth={2.2} aria-hidden="true" />
-              )}
-            </button>
+              <motion.span
+                key={shared ? "on" : "off"}
+                initial={reduceMotion || !shared ? false : { scale: 0.4 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 520, damping: 11 }}
+                className="grid place-items-center"
+              >
+                {shared ? (
+                  <Check className="size-4" strokeWidth={2.4} aria-hidden="true" />
+                ) : (
+                  <Share2 className="size-4" strokeWidth={2.2} aria-hidden="true" />
+                )}
+              </motion.span>
+            </motion.button>
           </div>
 
           {/* Información y acciones (todo centrado con jerarquía clara) */}
@@ -226,7 +242,7 @@ export function ProductSheet({ categoryNames, tiktokProfileUrl }: ProductSheetPr
             <a
               href={product.affiliateUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="sponsored noopener noreferrer"
               data-event="ver_en_mercado_libre"
               data-product={product.id}
               data-category={product.categorySlug}
@@ -235,6 +251,7 @@ export function ProductSheet({ categoryNames, tiktokProfileUrl }: ProductSheetPr
               <BrandLogo brand="mercadoLibre" className="h-6 w-auto shrink-0" />
               <span>{copy.viewOnMercadoLibre}</span>
             </a>
+            <p className="-mt-1.5 text-center text-[11.5px] leading-snug text-mute">{copy.affiliateNotice}</p>
 
             {/* 2 botones secundarios simétricos en una sola fila con idéntico hover fx-press */}
             <div className="grid w-full grid-cols-2 gap-2.5">

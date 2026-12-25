@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { LEGAL_UPDATED, type LegalDocument } from "@/content/legal";
+import { ANALYTICS_ENABLED, LEGAL_UPDATED, type LegalDocument } from "@/content/legal";
 import { PrivacyPreferences } from "@/features/consent/PrivacyPreferences";
 import { LegalPage } from "@/features/legal/LegalPage";
 
 const preferences: LegalDocument = {
   title: "Preferencias de privacidad",
-  description: "Activa o desactiva la analítica de Promociones Perronas.",
+  description: "Qué guarda Promociones Perronas en tu navegador.",
   updated: LEGAL_UPDATED,
-  intro: "Aquí decides si nos ayudas con estadísticas anónimas. Lo necesario para que el sitio funcione siempre está activo.",
+  intro: ANALYTICS_ENABLED
+    ? "Aquí decides si nos ayudas con estadísticas anónimas. Lo necesario para que el sitio funcione siempre está activo."
+    : "No usamos analítica ni publicidad de seguimiento. Solo guardamos lo necesario para que el sitio funcione.",
   sections: [],
 };
 

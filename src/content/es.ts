@@ -19,6 +19,7 @@ export const siteContent = {
     savings: (amount: string) => `Ahorras ${amount}`,
     watchOnTikTok: "Ver en TikTok",
     codeCopiedToast: "Código copiado · Pégalo en Mercado Libre",
+    affiliateNotice: "Publicidad: usamos enlaces de afiliado. Si compras, podemos recibir una comisión sin costo extra para ti.",
     linkCopiedToast: "Enlace copiado · Compártelo donde quieras",
   },
   howToBuy: {
@@ -47,11 +48,11 @@ export const siteContent = {
       },
       {
         question: "¿Por qué el precio no coincide con el de la página?",
-        answer: "Los precios y descuentos en Mercado Libre cambian seguido. Los actualizamos con frecuencia, pero el precio que cuenta siempre es el que ves en Mercado Libre al momento de comprar.",
+        answer: "Los precios y descuentos en Mercado Libre cambian seguido. En cada producto ponemos la fecha en que revisamos el precio, pero el que cuenta siempre es el que ves en Mercado Libre al momento de comprar.",
       },
       {
         question: "¿Cómo eligen los productos?",
-        answer: "Buscamos lo que tiene buena relación calidad-precio, buenas opiniones y vendedores confiables, y lo compartimos en nuestras redes.",
+        answer: "Buscamos productos con buena relación calidad-precio y los compartimos en nuestras redes. Antes de comprar, revisa las opiniones y la reputación del vendedor en Mercado Libre.",
       },
       {
         question: "Tengo un problema con mi pedido, ¿qué hago?",
@@ -69,7 +70,7 @@ export const siteContent = {
     description: "Publicamos las mejores ofertas y bajadas de precio en WhatsApp antes que en redes. Sin spam, solo lo que sí vale la pena.",
   },
   footer: {
-    description: "Selección diaria de ofertas y recomendaciones calidad-precio en tecnología, hogar, moda, belleza, mascotas y más.",
+    description: "Selección de ofertas y recomendaciones calidad-precio en tecnología, hogar, moda, belleza, mascotas y más.",
     categoriesTitle: "Categorías",
     socialTitle: "Síguenos",
     legalLinks: [
