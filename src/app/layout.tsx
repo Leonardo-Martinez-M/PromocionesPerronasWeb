@@ -79,6 +79,16 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         name: siteConfig.name,
         url: siteConfig.url,
         logo: `${siteConfig.url}/icon-512x512.png`,
+        ...(siteConfig.contactEmail
+          ? {
+              contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "customer support",
+                email: siteConfig.contactEmail,
+                availableLanguage: "Spanish",
+              },
+            }
+          : {}),
         sameAs: [
           siteConfig.links.whatsappChannel,
           siteConfig.links.tiktok,
@@ -92,6 +102,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         url: siteConfig.url,
         inLanguage: "es-MX",
         description,
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${siteConfig.url}/?q={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
       },
     ],
   };
