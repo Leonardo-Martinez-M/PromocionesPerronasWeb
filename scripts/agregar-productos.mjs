@@ -66,7 +66,7 @@ for (const line of lines) {
             Nombre: { title: [{ text: { content: name } }] },
             Código: { rich_text: [{ text: { content: code } }] },
             Categoría: { select: { name: category } },
-            Subcategoría: { rich_text: [{ text: { content: subcategory } }] },
+            Tipo: { select: { name: subcategory } },
             "Enlace afiliado": { url },
             Activo: { checkbox: false },
             ...listingProperties(listing),
