@@ -40,7 +40,7 @@ export function Splash() {
           <span className="splash-ring absolute size-[108px] rounded-full ring-[3px] ring-white/70 sm:size-[132px] md:size-[148px] [@media(max-height:520px)]:size-[92px]" />
           <Image
             src="/brand/pinguino.svg"
-            alt=""
+            alt="Mascota de Promociones Perronas"
             width={136}
             height={136}
             priority

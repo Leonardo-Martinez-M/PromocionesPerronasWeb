@@ -29,8 +29,8 @@ export function FavoritesView({ products }: { products: Product[] }) {
         </div>
       ) : (
         <div className="mt-8 flex flex-col items-center rounded-3xl bg-glass px-6 py-14 text-center ring-1 ring-line">
-          <Image src="/brand/pinguino.svg" alt="" width={140} height={140} className="dark:hidden" />
-          <Image src="/brand/pinguino-dark.svg" alt="" width={140} height={140} className="hidden dark:block" />
+          <Image src="/brand/pinguino.svg" alt="Mascota de Promociones Perronas" width={140} height={140} className="dark:hidden" />
+          <Image src="/brand/pinguino-dark.svg" alt="Mascota de Promociones Perronas" width={140} height={140} className="hidden dark:block" />
           <p className="mt-4 text-[20px] font-bold tracking-[-0.02em]">Guarda lo que te late</p>
           <p className="mt-1.5 max-w-[34ch] text-[15px] text-mute">
             Toca el corazón de cualquier producto y aquí lo encuentras después.

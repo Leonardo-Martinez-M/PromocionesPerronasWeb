@@ -13,13 +13,31 @@ const LOGO_FILES = {
 
 export type BrandName = keyof typeof LOGO_FILES;
 
+const BRAND_ALT: Record<BrandName, string> = {
+  whatsapp: "WhatsApp",
+  tiktok: "TikTok",
+  tiktokDark: "TikTok",
+  instagram: "Instagram",
+  facebook: "Facebook",
+  mercadoLibre: "Mercado Libre",
+};
+
 interface BrandLogoProps {
   brand: BrandName;
-  /** Texto alternativo; vacío si el logo acompaña a un texto que ya lo nombra. */
+  /** Texto alternativo; por defecto usa el nombre de la marca. */
   alt?: string;
   className?: string;
 }
 
-export function BrandLogo({ brand, alt = "", className = "size-5" }: BrandLogoProps) {
-  return <Image src={LOGO_FILES[brand]} alt={alt} width={36} height={26} unoptimized className={`object-contain ${className}`} />;
+export function BrandLogo({ brand, alt, className = "size-5" }: BrandLogoProps) {
+  return (
+    <Image
+      src={LOGO_FILES[brand]}
+      alt={alt ?? BRAND_ALT[brand]}
+      width={36}
+      height={26}
+      unoptimized
+      className={`object-contain ${className}`}
+    />
+  );
 }

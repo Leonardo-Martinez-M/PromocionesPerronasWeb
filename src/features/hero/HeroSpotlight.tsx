@@ -25,12 +25,13 @@ export function HeroSpotlight({ product, compact = false, className = "" }: Hero
         <button
           type="button"
           onClick={() => openProductSheet(product)}
+          aria-label={`Ver detalles de ${product.name}`}
           className="fx-card group relative isolate flex size-full min-h-[156px] cursor-pointer flex-col justify-between overflow-hidden rounded-[20px] bg-[#111] p-4 text-left text-white ring-1 ring-line sm:p-5"
         >
           {product.imageUrl && (
             <Image
               src={product.imageUrl}
-              alt=""
+              alt={product.name}
               fill
               sizes="(min-width: 1024px) 260px, 50vw"
               className="-z-10 scale-105 object-cover blur-[1.5px] brightness-95 saturate-110 transition-transform duration-700 ease-out group-hover:scale-110"
@@ -88,7 +89,7 @@ export function HeroSpotlight({ product, compact = false, className = "" }: Hero
             className="relative size-[96px] cursor-zoom-in overflow-hidden rounded-2xl bg-white sm:size-[128px]"
           >
             {product.imageUrl && (
-              <Image src={product.imageUrl} alt="" fill sizes="(min-width: 640px) 128px, 96px" priority className="object-contain p-2 transition-transform duration-500 hover:scale-105" />
+              <Image src={product.imageUrl} alt={product.name} fill sizes="(min-width: 640px) 128px, 96px" priority className="object-contain p-2 transition-transform duration-500 hover:scale-105" />
             )}
           </button>
           {product.discountPercent !== null && (
