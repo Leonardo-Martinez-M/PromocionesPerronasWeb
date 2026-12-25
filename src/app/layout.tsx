@@ -21,7 +21,7 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const title = `${siteConfig.name} | Ofertas y recomendaciones calidad-precio en Mercado Libre`;
+const title = `${siteConfig.name} | Ofertas calidad-precio en Mercado Libre`;
 const description =
   "Selección de ofertas y recomendaciones calidad-precio en tecnología, hogar, moda, belleza, mascotas y más. Enlaces directos y códigos para comprar fácil y seguro.";
 

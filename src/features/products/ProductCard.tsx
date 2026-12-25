@@ -30,7 +30,7 @@ export function ProductCard({ product }: ProductCardProps) {
             className="absolute inset-0 cursor-zoom-in"
           >
             {product.imageUrl ? (
-              <ProductImage src={product.imageUrl} alt="" />
+              <ProductImage src={product.imageUrl} alt={product.name} />
             ) : (
               <span className="absolute inset-0 grid place-items-center text-[13px] text-mute">{products.photoPlaceholder}</span>
             )}
