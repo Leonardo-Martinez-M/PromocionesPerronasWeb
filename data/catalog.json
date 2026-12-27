@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T06:12:26.088Z",
+  "updatedAt": "2026-12-27",
   "categories": [
     {
       "slug": "tecnologia",
@@ -265,6 +265,66 @@
     }
   ],
   "products": [
+    {
+      "id": "zssxzm-cmsk",
+      "name": "LEGO Botanicals Plantas Felices 10349 (2 macetas)",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "figuras",
+      "price": 376.5,
+      "previousPrice": 499,
+      "discountPercent": 25,
+      "searchCode": "ZSSXZM-CMSK",
+      "affiliateUrl": "https://meli.la/1uSB4Hu",
+      "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_990567-MLA120435607107_102026-F.webp",
+      "tiktokPostId": "",
+      "views": 0,
+      "priceCheckedAt": "2026-12-27"
+    },
+    {
+      "id": "zssxzm-8p50",
+      "name": "Auto Control Remoto Spider RC Acrobacias Doble Cara",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "vehiculos",
+      "price": 269,
+      "previousPrice": 688,
+      "discountPercent": 61,
+      "searchCode": "ZSSXZM-8P50",
+      "affiliateUrl": "https://meli.la/29sW3FL",
+      "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_847209-MLA124566744645_122026-F.webp",
+      "tiktokPostId": "",
+      "views": 0,
+      "priceCheckedAt": "2026-12-27"
+    },
+    {
+      "id": "zssxzm-skda",
+      "name": "LEGO Minecraft La Granja de Gallinas 21585",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "figuras",
+      "price": 725,
+      "previousPrice": null,
+      "discountPercent": null,
+      "searchCode": "ZSSXZM-SKDA",
+      "affiliateUrl": "https://meli.la/19xZEgx",
+      "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_613802-MLA116669672433_082026-F.webp",
+      "tiktokPostId": "",
+      "views": 0,
+      "priceCheckedAt": "2026-12-27"
+    },
+    {
+      "id": "zssxzm-xfkj",
+      "name": "LEGO Speed Champions Ferrari SF-24 F1 77242 (275 pzas)",
+      "categorySlug": "juguetes",
+      "subcategorySlug": "vehiculos",
+      "price": 425.41,
+      "previousPrice": 679,
+      "discountPercent": 37,
+      "searchCode": "ZSSXZM-XFKJ",
+      "affiliateUrl": "https://meli.la/1NGG2NU",
+      "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_773959-MLA99468694168_112025-F.webp",
+      "tiktokPostId": "",
+      "views": 0,
+      "priceCheckedAt": "2026-12-27"
+    },
     {
       "id": "ZSSXZM-YS9D",
       "name": "Realme Buds T200",
